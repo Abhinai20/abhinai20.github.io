@@ -1,27 +1,52 @@
 /* DevOps Toolbox service worker.
  *
  * The site's claim is that the tools work with the network disconnected. That
- * was only true once the page had loaded; this makes it true of the page too.
+ * needed two things beyond caching the front page:
  *
- * Strategy: precache the shell on install, then serve cache-first for same
- * origin GETs and refresh in the background. Bump CACHE when assets change -
- * the HTML already carries ?v= cache busters, so a stale shell is the only
- * risk, and the version below is bumped with them.
+ *  1. Every tool page is precached, not just the ones already visited -
+ *     otherwise a link to a page you had not opened fell back to the index.
+ *  2. The four libraries the tools need (js-yaml, marked, html-docx, mermaid)
+ *     are served from this origin instead of a CDN. Cross-origin responses are
+ *     deliberately never cached here, so while they came from jsdelivr the
+ *     YAML validator, Markdown to Word and Mermaid preview all broke offline
+ *     even when their page was cached.
+ *
+ * Strategy: precache the shell and all pages on install, then cache-first with
+ * a background refresh for same-origin GETs. Mermaid (3.5MB) is the one
+ * deliberate exception to precaching - it is cached on first use instead, so
+ * installing the site does not cost every visitor a 3.5MB download.
+ *
+ * Bump CACHE whenever the ?v= busters move.
  */
-var CACHE = 'devops-toolbox-v32';
+var CACHE = 'devops-toolbox-v33';
+
+var TOOLS = [
+  'chmod', 'cidr', 'cidroverlap', 'cron', 'cronbuilder', 'cronnext', 'curl',
+  'dockerlint', 'envparser', 'findbuilder', 'iampolicy', 'jsonpath',
+  'jsonschema', 'jsonyaml', 'jwt', 'k8sgen', 'k8slint', 'k8squantity',
+  'md2word', 'mermaid', 'nginxfmt', 'paraphraser', 'regex', 'resourcequota',
+  'restmock', 'secretscanner', 'sedbuilder', 'semver', 'slo', 'structdiff',
+  'subnetplanner', 'tf', 'timestamp', 'timezone', 'tlsdecoder', 'xmljson'
+];
+
 var SHELL = [
   './',
   './index.html',
-  './assets/style.css?v=32',
-  './assets/app.js?v=32',
-  './manifest.webmanifest'
-];
+  './manifest.webmanifest',
+  './assets/style.css?v=33',
+  './assets/app.js?v=33',
+  './assets/vendor/js-yaml.min.js',
+  './assets/vendor/marked.umd.min.js',
+  './assets/vendor/html-docx.js'
+].concat(TOOLS.map(function (t) { return './tools/' + t + '.html'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE)
-      // addAll fails the whole install if any one entry 404s; tolerate that.
-      .then(function (c) { return Promise.allSettled(SHELL.map(function (u) { return c.add(u); })); })
+      // allSettled, not addAll: one 404 must not fail the whole install.
+      .then(function (c) {
+        return Promise.allSettled(SHELL.map(function (u) { return c.add(u); }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -44,10 +69,10 @@ self.addEventListener('fetch', function (e) {
 
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
-  if (url.origin !== self.location.origin) return;   // never cache the CDNs
+  if (url.origin !== self.location.origin) return;   // ads and anything else remote
 
   e.respondWith(
-    caches.match(req, { ignoreSearch: false }).then(function (hit) {
+    caches.match(req).then(function (hit) {
       var live = fetch(req).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
@@ -55,8 +80,11 @@ self.addEventListener('fetch', function (e) {
         }
         return res;
       }).catch(function () {
-        // Offline: fall back to the cached page, then to the shell.
-        return hit || caches.match('./index.html');
+        // Offline. Try the page without its ?q= payload, then the index, so a
+        // shared link still opens to something useful rather than an error.
+        return hit
+          || caches.match(url.pathname)
+          || caches.match('./index.html');
       });
       return hit || live;
     })
