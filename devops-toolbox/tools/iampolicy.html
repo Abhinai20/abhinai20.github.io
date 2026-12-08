@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body>
 
@@ -128,57 +128,42 @@
     <a class="tab-btn" data-tool="sedbuilder" data-kw="linux unix shell sed" href="sedbuilder.html">sed Command Builder</a>
   </details>
 
-
 </nav>
 
 <main>
 
   <!-- SYNONYM REPHRASER -->
 
-
   <!-- YAML VALIDATOR -->
-
 
   <!-- TERRAFORM PLAN FORMATTER -->
 
-
   <!-- CRON EXPLAINER -->
-
 
   <!-- MARKDOWN TO WORD -->
 
-
   <!-- JSON <-> YAML -->
-
 
   <!-- KUBERNETES MANIFEST ANALYZER -->
 
-
   <!-- DOCKERFILE CHECKER -->
-
 
   <!-- JWT DECODER -->
 
-
   <!-- REGEX TESTER -->
-
 
   <!-- UNIX TIMESTAMP -->
 
-
   <!-- TIMEZONE CONVERTER -->
-
 
   <!-- CURL TO CODE -->
 
-
   <!-- CIDR CALCULATOR -->
-
 
   <!-- K8S QUANTITY CONVERTER -->
   <section class="tool-panel active" id="panel-iampolicy">
     <div class="panel-header"><h1>IAM Policy Analyzer</h1><button class="clear-btn" data-clear="iampolicy">Clear</button></div>
-    <p class="tool-desc">Paste an IAM policy document and get the over-permission patterns a review would flag — wildcard <code>Action</code>/<code>Resource</code>, <code>NotAction</code> inversion, sensitive actions with no <code>Condition</code>, wildcard <code>Principal</code>. Runs entirely in your browser; no credentials, nothing uploaded.</p>
+    <p class="tool-desc">Paste an IAM policy and flag the over-permissive patterns a review would catch: wildcard Action or Resource, NotAction inversion, sensitive actions with no Condition, wildcard Principal.</p>
     <div class="tool-grid">
       <div class="io-col">
         <label for="iampolicy-input">IAM policy JSON</label>
@@ -190,79 +175,30 @@
         <div id="iampolicy-result" class="result-box result-idle">Paste a policy and click "Analyze".</div>
       </div>
     </div>
-  <details class="ref-block">
-    <summary>How an IAM policy is structured</summary>
-    <div class="ref-body">
-      <p>A policy document is a list of statements, each granting or denying specific actions on specific resources, optionally under conditions.</p>
-  <ul>
-    <li><strong>Effect</strong> — <code>Allow</code> or <code>Deny</code>.</li>
-    <li><strong>Action</strong> — the API operations, such as <code>s3:GetObject</code>.</li>
-    <li><strong>Resource</strong> — the ARNs the statement applies to.</li>
-    <li><strong>Condition</strong> — extra constraints, such as a source IP range or a required tag.</li>
-    <li><strong>Principal</strong> — who is being granted access, in resource-based policies only.</li>
-  </ul>
 
-  <h3>How a request is decided</h3>
-  <p>Access is denied by default. An explicit <code>Allow</code> anywhere grants it, and an explicit <code>Deny</code> anywhere overrides every allow. That ordering is absolute: no amount of allowing can override a deny.</p>
-    </div>
-  </details>
-
-  <details class="ref-block">
-    <summary>Gotchas worth knowing</summary>
-    <div class="ref-body">
-      <h3>Explicit deny always wins</h3>
-  <p>If a permission is not working and the policy clearly grants it, something else is denying it — a permission boundary, a service control policy at the organisation level, a session policy, or another statement in the same document. Looking only at the policy that grants is why these take hours to debug.</p>
-
-  <h3>Some actions ignore Resource</h3>
-  <p>A number of list and describe operations do not act on a specific resource, so they only work with <code>"Resource": "*"</code>. Writing a tightly scoped ARN for them produces a policy that looks correct and denies everything. The service documentation's resource-level permissions table is the authority on which actions support scoping.</p>
-
-  <h3>Bucket and object ARNs are different</h3>
-  <p><code>arn:aws:s3:::my-bucket</code> is the bucket; <code>arn:aws:s3:::my-bucket/*</code> is its contents. <code>ListBucket</code> needs the first, <code>GetObject</code> needs the second, and a policy with only one of them fails in a way that reads like a credentials problem. Most working S3 policies list both.</p>
-
-  <h3>Wildcards expand with the provider</h3>
-  <p><code>s3:*</code> grants permissions that did not exist when the policy was written, including future destructive ones. The same is true of <code>iam:*</code>, which is effectively administrative access — anything that can modify IAM can grant itself everything else. Enumerate the actions you need.</p>
-
-  <h3><code>NotAction</code> and <code>NotResource</code> are rarely what you want</h3>
-  <p>They mean "everything except", which grows silently as the provider adds services. A policy using <code>NotAction</code> with <code>Allow</code> is granting every future API too. Reserve them for deny statements, where the inversion fails safe.</p>
-
-  <h3>Trust policies are the other half</h3>
-  <p>For a role, the permission policy says what it can do and the trust policy says who may assume it. An overly broad trust policy — a wildcard principal, or a missing external ID on a cross-account role — matters more than the permissions, because it decides who gets them.</p>
-    </div>
-  </details>
-
-  <div class="related-tools"><h2>Related tools</h2><ul><li><a href="tf.html">TF Plan Formatter</a></li><li><a href="secretscanner.html">Secret Scanner</a></li><li><a href="jwt.html">JWT Decoder</a></li></ul></div></section>
+</section>
 
   <!-- CHMOD CALCULATOR -->
 
-
   <!-- XML FORMATTER -->
-
 
   <!-- CIDR OVERLAP CHECKER -->
 
-
   <!-- URL ANALYZER -->
-
 
   <!-- HTTP STATUS EXPLORER -->
 
-
   <!-- SQL FORMATTER -->
-
 
   <!-- XML <-> JSON -->
 
-
   <!-- JSON SCHEMA GENERATOR -->
-
 
   <!-- SECRET SCANNER -->
 
   <!-- CRON BUILDER -->
 
-
   <!-- TLS CERTIFICATE DECODER -->
-
 
   <!-- MERMAID DIAGRAM PREVIEW -->
 
@@ -270,35 +206,26 @@
 
   <!-- REST ENDPOINT MOCK GENERATOR -->
 
-
-
   <!-- .ENV FILE VALIDATOR -->
-
 
   <!-- NGINX CONFIG FORMATTER -->
 
-
   <!-- CRON NEXT RUN CALCULATOR -->
-
-
 
   <!-- FIND COMMAND BUILDER -->
 
-
   <!-- SED COMMAND BUILDER -->
-
-
 
 </main>
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="../assets/app.js?v=25"></script>
+<script src="../assets/app.js?v=30"></script>
 </body>
 </html>

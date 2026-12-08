@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body>
 
@@ -128,21 +128,18 @@
     <a class="tab-btn" data-tool="sedbuilder" data-kw="linux unix shell sed" href="sedbuilder.html">sed Command Builder</a>
   </details>
 
-
 </nav>
 
 <main>
 
   <!-- SYNONYM REPHRASER -->
 
-
   <!-- YAML VALIDATOR -->
-
 
   <!-- TERRAFORM PLAN FORMATTER -->
   <section class="tool-panel active" id="panel-tf">
     <div class="panel-header"><h1>Terraform Plan Formatter</h1><button class="clear-btn" data-clear="tf">Clear</button></div>
-    <p class="tool-desc">Paste raw <code>terraform plan</code> output (color codes lost from a copy-paste) and get it re-highlighted — creates in green, destroys in red, updates in yellow — so it's actually readable again.</p>
+    <p class="tool-desc">Paste raw terraform plan output that has lost its colour coding and get it re-highlighted — creates in green, destroys in red, updates in yellow.</p>
     <div class="tool-grid">
       <div class="io-col">
         <label for="tf-input">Raw plan output</label>
@@ -169,114 +166,54 @@
       <span class="legend-item"><span class="swatch swatch-change"></span> update in-place</span>
       <span class="legend-item"><span class="swatch swatch-replace"></span> replace (destroy + create)</span>
     </div>
-  <details class="ref-block">
-    <summary>Reading a Terraform plan</summary>
-    <div class="ref-body">
-      <p>Every line in a plan is prefixed with a symbol saying what will happen. Reading them correctly is the difference between a routine apply and an outage.</p>
-  <ul>
-    <li><code>+</code> — create.</li>
-    <li><code>-</code> — destroy.</li>
-    <li><code>~</code> — update in place, no downtime.</li>
-    <li><code>-/+</code> — <strong>destroy and recreate</strong>. The resource is replaced.</li>
-    <li><code>+/-</code> — create the replacement first, then destroy the old one (<code>create_before_destroy</code>).</li>
-    <li><code>&lt;=</code> — a data source being read.</li>
-  </ul>
-  <p>The summary line at the end is the thing to read out loud before approving: "3 to add, 1 to change, 2 to destroy".</p>
-    </div>
-  </details>
 
-  <details class="ref-block">
-    <summary>Gotchas worth knowing</summary>
-    <div class="ref-body">
-      <h3><code>-/+</code> is the one to stop on</h3>
-  <p>Replacement means the existing resource is destroyed. For a database, a stateful volume or anything holding data, that is data loss unless you have explicitly planned for it. Terraform names the attribute that forced it — "forces replacement" appears next to the field — so check whether the change is worth the replacement before approving.</p>
-
-  <h3>A plan is a snapshot, not a promise</h3>
-  <p>It is computed against state and reality at that moment. If anything changes between plan and apply — another engineer applying, a console edit, an autoscaler — the apply can do something the plan did not show. Saving the plan to a file and applying <em>that</em> file is what makes the two match, and is why CI pipelines do it.</p>
-
-  <h3>Drift is invisible until the next plan</h3>
-  <p>Manual changes made in the console do not notify anyone; they surface as unexpected diffs weeks later, often in an unrelated change. The plan showing something you did not write is a signal that someone changed it by hand, not that Terraform is confused.</p>
-
-  <h3>State is the source of truth, and it holds secrets</h3>
-  <p>Terraform decides what to do by comparing configuration against state, not against reality — so a resource deleted from state still exists in the cloud and will be recreated. State files also store resource attributes in plain text, including generated passwords and keys, which is why remote state needs encryption and tight access control.</p>
-
-  <h3>Locking prevents a corrupted state, so do not force it</h3>
-  <p>Concurrent applies against the same state can corrupt it. The backend takes a lock to prevent that; <code>-lock=false</code> and force-unlock exist for genuinely stuck locks, not for impatience. Unlocking while another apply is live is how a state file becomes unusable.</p>
-
-  <h3><code>(known after apply)</code> hides the real diff</h3>
-  <p>Values that depend on resources not yet created display as unknown, which can mask a change downstream. A plan full of unknowns on a large change is worth applying in smaller pieces, with <code>-target</code> if necessary, so each step produces a plan you can actually read.</p>
-    </div>
-  </details>
-
-  <div class="related-tools"><h2>Related tools</h2><ul></ul></div></section>
+</section>
 
   <!-- CRON EXPLAINER -->
 
-
   <!-- MARKDOWN TO WORD -->
-
 
   <!-- JSON <-> YAML -->
 
-
   <!-- KUBERNETES MANIFEST ANALYZER -->
-
 
   <!-- DOCKERFILE CHECKER -->
 
-
   <!-- JWT DECODER -->
-
 
   <!-- REGEX TESTER -->
 
-
   <!-- UNIX TIMESTAMP -->
-
 
   <!-- TIMEZONE CONVERTER -->
 
-
   <!-- CURL TO CODE -->
-
 
   <!-- CIDR CALCULATOR -->
 
-
   <!-- K8S QUANTITY CONVERTER -->
-
 
   <!-- CHMOD CALCULATOR -->
 
-
   <!-- XML FORMATTER -->
-
 
   <!-- CIDR OVERLAP CHECKER -->
 
-
   <!-- URL ANALYZER -->
-
 
   <!-- HTTP STATUS EXPLORER -->
 
-
   <!-- SQL FORMATTER -->
-
 
   <!-- XML <-> JSON -->
 
-
   <!-- JSON SCHEMA GENERATOR -->
-
 
   <!-- SECRET SCANNER -->
 
   <!-- CRON BUILDER -->
 
-
   <!-- TLS CERTIFICATE DECODER -->
-
 
   <!-- MERMAID DIAGRAM PREVIEW -->
 
@@ -284,35 +221,26 @@
 
   <!-- REST ENDPOINT MOCK GENERATOR -->
 
-
-
   <!-- .ENV FILE VALIDATOR -->
-
 
   <!-- NGINX CONFIG FORMATTER -->
 
-
   <!-- CRON NEXT RUN CALCULATOR -->
-
-
 
   <!-- FIND COMMAND BUILDER -->
 
-
   <!-- SED COMMAND BUILDER -->
-
-
 
 </main>
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="../assets/app.js?v=25"></script>
+<script src="../assets/app.js?v=30"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body>
 
@@ -128,57 +128,42 @@
     <a class="tab-btn" data-tool="sedbuilder" data-kw="linux unix shell sed" href="sedbuilder.html">sed Command Builder</a>
   </details>
 
-
 </nav>
 
 <main>
 
   <!-- SYNONYM REPHRASER -->
 
-
   <!-- YAML VALIDATOR -->
-
 
   <!-- TERRAFORM PLAN FORMATTER -->
 
-
   <!-- CRON EXPLAINER -->
-
 
   <!-- MARKDOWN TO WORD -->
 
-
   <!-- JSON <-> YAML -->
-
 
   <!-- KUBERNETES MANIFEST ANALYZER -->
 
-
   <!-- DOCKERFILE CHECKER -->
-
 
   <!-- JWT DECODER -->
 
-
   <!-- REGEX TESTER -->
-
 
   <!-- UNIX TIMESTAMP -->
 
-
   <!-- TIMEZONE CONVERTER -->
-
 
   <!-- CURL TO CODE -->
 
-
   <!-- CIDR CALCULATOR -->
-
 
   <!-- K8S QUANTITY CONVERTER -->
   <section class="tool-panel active" id="panel-slo">
     <div class="panel-header"><h1>SLO & Error Budget Calculator</h1><button class="clear-btn" data-clear="slo">Clear</button></div>
-    <p class="tool-desc">"How much downtime does 99.9% actually buy me?" is arithmetic in units nobody keeps in their head, and there is no CLI for it. Enter a target to get the error budget per day, week and window; add an observed figure to see how much of it is already spent.</p>
+    <p class="tool-desc">Enter an availability target to get the error budget per day, week and window — then add an observed figure to see how much of it is already spent.</p>
     <div class="tool-grid">
       <div class="io-col">
         <label for="slo-target">SLO target (%)</label>
@@ -201,81 +186,30 @@
         <div id="slo-result" class="result-box result-idle tf-output">Enter a target and click "Calculate".</div>
       </div>
     </div>
-  <details class="ref-block">
-    <summary>SLI, SLO, SLA and the error budget</summary>
-    <div class="ref-body">
-      <ul>
-    <li>An <strong>SLI</strong> is the measurement — the proportion of requests served successfully, or under some latency threshold.</li>
-    <li>An <strong>SLO</strong> is the target for that measurement, such as 99.9% over 30 days.</li>
-    <li>An <strong>SLA</strong> is a contract with consequences, usually set looser than the internal SLO.</li>
-    <li>The <strong>error budget</strong> is what is left over: 100% minus the SLO. At 99.9%, you may fail 0.1% of requests.</li>
-  </ul>
 
-  <h3>What the nines actually cost</h3>
-  <p>Per 30-day month, allowed downtime is roughly:</p>
-  <ul>
-    <li>99% — about 7 hours 18 minutes.</li>
-    <li>99.9% — about 43 minutes.</li>
-    <li>99.95% — about 22 minutes.</li>
-    <li>99.99% — about 4 minutes 23 seconds.</li>
-  </ul>
-  <p>Reading those numbers out loud is the fastest way to settle an argument about targets. Four minutes a month leaves no room for a manual response — it requires automated failover, which is a budget decision as much as an engineering one.</p>
-    </div>
-  </details>
-
-  <details class="ref-block">
-    <summary>Gotchas worth knowing</summary>
-    <div class="ref-body">
-      <h3>The error budget is meant to be spent</h3>
-  <p>A team consistently at 100% availability against a 99.9% target is being too conservative — the budget exists to be exchanged for release velocity. Its real purpose is as a shared decision rule: budget remaining means ship, budget exhausted means stop feature work and fix reliability. Without that agreement in advance, an SLO is just a number on a dashboard.</p>
-
-  <h3>Averages hide the failures users notice</h3>
-  <p>Mean latency is dominated by the common case and says nothing about the tail. A service with a 50ms average can still have a p99 of three seconds, and that p99 is a real slice of real users, hitting the same people repeatedly if it correlates with large accounts or slow networks. Define latency objectives on percentiles, never on the mean.</p>
-
-  <h3>Averaging percentiles is not valid</h3>
-  <p>You cannot average p99 across instances or time buckets and get the p99 of the whole. It is a quantile, not an additive quantity, and the result of averaging is a number with no meaning. Aggregate from histograms instead.</p>
-
-  <h3>Measure where the user is</h3>
-  <p>Server-side success rates miss everything that never reached the server — DNS failures, load balancer errors, TLS problems, outages in a region your probes do not cover. A dashboard showing 100% during an outage usually means the measurement point is inside the failure.</p>
-
-  <h3>Alert on burn rate, not on the threshold</h3>
-  <p>Alerting when the monthly SLO is breached tells you after it is too late; alerting on every brief dip produces noise nobody reads. Burn-rate alerts fire when the budget is being consumed fast enough to matter — a fast burn paging immediately, a slow burn raising a ticket. That distinction is what makes the alerts actionable.</p>
-    </div>
-  </details>
-
-  <div class="related-tools"><h2>Related tools</h2><ul><li><a href="k8sgen.html">K8s Manifest Generator</a></li><li><a href="resourcequota.html">K8s Resource Quota Calculator</a></li><li><a href="timestamp.html">Unix Timestamp Converter</a></li></ul></div></section>
+</section>
 
   <!-- CHMOD CALCULATOR -->
 
-
   <!-- XML FORMATTER -->
-
 
   <!-- CIDR OVERLAP CHECKER -->
 
-
   <!-- URL ANALYZER -->
-
 
   <!-- HTTP STATUS EXPLORER -->
 
-
   <!-- SQL FORMATTER -->
-
 
   <!-- XML <-> JSON -->
 
-
   <!-- JSON SCHEMA GENERATOR -->
-
 
   <!-- SECRET SCANNER -->
 
   <!-- CRON BUILDER -->
 
-
   <!-- TLS CERTIFICATE DECODER -->
-
 
   <!-- MERMAID DIAGRAM PREVIEW -->
 
@@ -283,35 +217,26 @@
 
   <!-- REST ENDPOINT MOCK GENERATOR -->
 
-
-
   <!-- .ENV FILE VALIDATOR -->
-
 
   <!-- NGINX CONFIG FORMATTER -->
 
-
   <!-- CRON NEXT RUN CALCULATOR -->
-
-
 
   <!-- FIND COMMAND BUILDER -->
 
-
   <!-- SED COMMAND BUILDER -->
-
-
 
 </main>
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="../assets/app.js?v=25"></script>
+<script src="../assets/app.js?v=30"></script>
 </body>
 </html>

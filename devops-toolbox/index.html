@@ -37,7 +37,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="assets/style.css?v=28">
+<link rel="stylesheet" href="assets/style.css?v=30">
 </head>
 <body>
 
@@ -156,8 +156,7 @@ spec:
         <label>Result</label>
         <div id="yaml-result" class="result-box result-idle">Paste YAML and click "Check YAML" to see the result here.</div>
       </div>
-    </div>
-  <div class="related-tools"><h2>Related tools</h2><ul><li><a href="tools/jsonyaml.html">JSON ↔ YAML</a></li><li><a href="tools/md2word.html">Markdown → Word</a></li></ul></div></section>
+    </div></section>
 
   <!-- TERRAFORM PLAN FORMATTER -->
 
@@ -253,14 +252,6 @@ spec:
 
   <!-- SED COMMAND BUILDER -->
 
-  <section class="tool-panel active" id="about-toolbox">
-    <h2>What this is</h2>
-    <p>Thirty-six small tools for the things that come up while working with infrastructure — decoding a certificate, working out why a cron expression fires when it does, checking whether two CIDR ranges collide, reading a Terraform plan, converting between YAML and JSON. No accounts, no limits, no upsell.</p>
-
-    <h2>Everything runs in your browser</h2>
-    <p>With one clearly marked exception, every tool here does its work locally in JavaScript. Nothing you paste is uploaded, logged or stored, and the tools keep working with the network disconnected. That matters here: a Kubernetes manifest with environment variables in it, an IAM policy describing your account structure, a JWT from a real session or a <code>.env</code> file are exactly the things that should not go into a stranger’s web form.</p>
-    <p>The exception is the AI Rephraser, which needs a language model and so sends your text off-device. Its page says so plainly, and it is the only tool that transmits anything.</p>
-  </section>
 
 </main>
 
@@ -314,12 +305,12 @@ spec:
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="assets/app.js?v=25"></script>
+<script src="assets/app.js?v=30"></script>
 </body>
 </html>

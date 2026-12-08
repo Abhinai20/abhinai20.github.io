@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body>
 
@@ -128,61 +128,43 @@
     <a class="tab-btn" data-tool="sedbuilder" data-kw="linux unix shell sed" href="sedbuilder.html">sed Command Builder</a>
   </details>
 
-
 </nav>
 
 <main>
 
   <!-- SYNONYM REPHRASER -->
 
-
   <!-- YAML VALIDATOR -->
-
 
   <!-- TERRAFORM PLAN FORMATTER -->
 
-
   <!-- CRON EXPLAINER -->
-
 
   <!-- MARKDOWN TO WORD -->
 
-
   <!-- JSON <-> YAML -->
-
 
   <!-- KUBERNETES MANIFEST ANALYZER -->
 
-
   <!-- DOCKERFILE CHECKER -->
-
 
   <!-- JWT DECODER -->
 
-
   <!-- REGEX TESTER -->
-
 
   <!-- UNIX TIMESTAMP -->
 
-
   <!-- TIMEZONE CONVERTER -->
-
 
   <!-- CURL TO CODE -->
 
-
   <!-- CIDR CALCULATOR -->
-
 
   <!-- K8S QUANTITY CONVERTER -->
 
-
   <!-- CHMOD CALCULATOR -->
 
-
   <!-- XML FORMATTER -->
-
 
   <!-- CIDR OVERLAP CHECKER -->
   <section class="tool-panel active" id="panel-cidroverlap">
@@ -203,70 +185,23 @@
         <div id="cidroverlap-result" class="result-box result-idle">Paste CIDR blocks and click "Check Overlaps".</div>
       </div>
     </div>
-  <details class="ref-block">
-    <summary>What counts as an overlap</summary>
-    <div class="ref-body">
-      <p>Two CIDR blocks overlap when any address belongs to both. In practice that takes one of two forms:</p>
-  <ul>
-    <li><strong>Containment</strong> — one range sits entirely inside the other, as <code>10.0.5.0/24</code> does inside <code>10.0.0.0/16</code>.</li>
-    <li><strong>Identical</strong> — the same range allocated twice in different places.</li>
-  </ul>
-  <p>Properly aligned CIDR blocks cannot partially overlap: because every block starts on a boundary that is a power of two, two ranges are either disjoint or one contains the other. A partial overlap means one of the inputs is not a valid network address.</p>
-    </div>
-  </details>
-
-  <details class="ref-block">
-    <summary>Why overlaps matter</summary>
-    <div class="ref-body">
-      <h3>Peering and VPN are refused outright</h3>
-  <p>Overlapping ranges cannot be peered — the request fails rather than degrading, because the routing would be ambiguous. The same applies to site-to-site VPN and Direct Connect back to a corporate network. This is usually discovered at exactly the wrong moment: when two environments that were built independently need to talk.</p>
-
-  <h3>Routing becomes ambiguous</h3>
-  <p>Where overlapping routes do coexist, the most specific prefix wins — a <code>/24</code> route beats a <code>/16</code> covering the same addresses. That makes behaviour depend on which routes happen to be installed, which is a very difficult class of bug: traffic to one host works and another does not, with nothing obviously wrong at either end.</p>
-
-  <h3>Security group references stop being meaningful</h3>
-  <p>Rules written against CIDR ranges rather than security group IDs silently widen when ranges overlap, because a rule intended for one environment also matches addresses in another.</p>
-    </div>
-  </details>
-
-  <details class="ref-block">
-    <summary>Gotchas worth knowing</summary>
-    <div class="ref-body">
-      <h3>The default ranges collide constantly</h3>
-  <p>Almost every tutorial and default template uses <code>10.0.0.0/16</code> or <code>172.17.0.0/16</code>, so independently built environments collide the first time anyone tries to connect them. Docker's default bridge is <code>172.17.0.0/16</code>, which also conflicts with the lower end of the private <code>172.16.0.0/12</code> range used by some corporate networks — a classic cause of a container losing access to an internal service.</p>
-
-  <h3>Check against everything, not just cloud</h3>
-  <p>The comparison set has to include on-premises networks, VPN client pools, partner networks you might peer with, and Kubernetes pod and service CIDRs — which are separate ranges that must not collide with the VPC or with each other.</p>
-
-  <h3>Renumbering later is the expensive option</h3>
-  <p>Changing a subnet's range means recreating it and everything in it. Keeping a simple allocation registry, even a spreadsheet, costs a few minutes per environment and avoids that entirely.</p>
-    </div>
-  </details>
-
-  <div class="related-tools"><h2>Related tools</h2><ul><li><a href="cidr.html">CIDR Calculator</a></li></ul></div></section>
+</section>
 
   <!-- URL ANALYZER -->
 
-
   <!-- HTTP STATUS EXPLORER -->
-
 
   <!-- SQL FORMATTER -->
 
-
   <!-- XML <-> JSON -->
 
-
   <!-- JSON SCHEMA GENERATOR -->
-
 
   <!-- SECRET SCANNER -->
 
   <!-- CRON BUILDER -->
 
-
   <!-- TLS CERTIFICATE DECODER -->
-
 
   <!-- MERMAID DIAGRAM PREVIEW -->
 
@@ -274,35 +209,26 @@
 
   <!-- REST ENDPOINT MOCK GENERATOR -->
 
-
-
   <!-- .ENV FILE VALIDATOR -->
-
 
   <!-- NGINX CONFIG FORMATTER -->
 
-
   <!-- CRON NEXT RUN CALCULATOR -->
-
-
 
   <!-- FIND COMMAND BUILDER -->
 
-
   <!-- SED COMMAND BUILDER -->
-
-
 
 </main>
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="../assets/app.js?v=25"></script>
+<script src="../assets/app.js?v=30"></script>
 </body>
 </html>

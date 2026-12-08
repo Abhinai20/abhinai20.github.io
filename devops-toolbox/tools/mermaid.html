@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body>
 
@@ -128,87 +128,61 @@
     <a class="tab-btn" data-tool="sedbuilder" data-kw="linux unix shell sed" href="sedbuilder.html">sed Command Builder</a>
   </details>
 
-
 </nav>
 
 <main>
 
   <!-- SYNONYM REPHRASER -->
 
-
   <!-- YAML VALIDATOR -->
-
 
   <!-- TERRAFORM PLAN FORMATTER -->
 
-
   <!-- CRON EXPLAINER -->
-
 
   <!-- MARKDOWN TO WORD -->
 
-
   <!-- JSON <-> YAML -->
-
 
   <!-- KUBERNETES MANIFEST ANALYZER -->
 
-
   <!-- DOCKERFILE CHECKER -->
-
 
   <!-- JWT DECODER -->
 
-
   <!-- REGEX TESTER -->
-
 
   <!-- UNIX TIMESTAMP -->
 
-
   <!-- TIMEZONE CONVERTER -->
-
 
   <!-- CURL TO CODE -->
 
-
   <!-- CIDR CALCULATOR -->
-
 
   <!-- K8S QUANTITY CONVERTER -->
 
-
   <!-- CHMOD CALCULATOR -->
-
 
   <!-- XML FORMATTER -->
 
-
   <!-- CIDR OVERLAP CHECKER -->
-
 
   <!-- URL ANALYZER -->
 
-
   <!-- HTTP STATUS EXPLORER -->
-
 
   <!-- SQL FORMATTER -->
 
-
   <!-- XML <-> JSON -->
 
-
   <!-- JSON SCHEMA GENERATOR -->
-
 
   <!-- SECRET SCANNER -->
 
   <!-- CRON BUILDER -->
 
-
   <!-- TLS CERTIFICATE DECODER -->
-
 
   <!-- MERMAID DIAGRAM PREVIEW -->
   <section class="tool-panel active" id="panel-mermaid">
@@ -231,77 +205,32 @@
         <div id="mermaid-result" class="result-box result-idle" style="overflow:auto;">Paste Mermaid syntax and click "Render".</div>
       </div>
     </div>
-  <details class="ref-block">
-    <summary>Mermaid basics</summary>
-    <div class="ref-body">
-      <p>Mermaid turns text into diagrams, which means a diagram can live in version control next to the thing it describes and be reviewed in a pull request like any other change. That is its real advantage over a drawing tool.</p>
-  <ul>
-    <li><code>flowchart TD</code> — a flowchart, top-down. <code>LR</code> is left-to-right.</li>
-    <li><code>A --&gt; B</code> — an arrow; <code>A --&gt;|label| B</code> labels it.</li>
-    <li><code>A[Box]</code>, <code>A(Rounded)</code>, <code>A{Diamond}</code>, <code>A[(Database)]</code> — node shapes.</li>
-    <li><code>sequenceDiagram</code> — interactions over time, with <code>participant</code> and <code>A-&gt;&gt;B: message</code>.</li>
-    <li><code>subgraph name ... end</code> — grouping.</li>
-  </ul>
-    </div>
-  </details>
 
-  <details class="ref-block">
-    <summary>Gotchas worth knowing</summary>
-    <div class="ref-body">
-      <h3>Punctuation in labels breaks the parse</h3>
-  <p>Parentheses, braces, commas and colons inside a node label are read as syntax. <code>A[Deploy (prod)]</code> fails; <code>A["Deploy (prod)"]</code> works. Quoting every label that contains anything but letters, numbers and spaces avoids a whole class of confusing errors — and the error messages point at a line number rather than at the real problem.</p>
-
-  <h3>Renderer versions differ a lot</h3>
-  <p>GitHub, GitLab, your IDE preview and a local CLI are frequently on different Mermaid versions. Newer diagram types and newer syntax render in one place and show as an error block in another. A diagram that looks right in your editor is not guaranteed to render where it will be read, so check it where it will actually live.</p>
-
-  <h3>Node IDs are not labels</h3>
-  <p><code>A[Login Service]</code> declares a node whose id is <code>A</code>. Reusing <code>A</code> later with different text silently redefines it, and referring to <code>Login Service</code> in an arrow does not work. Using meaningful ids (<code>login[Login Service]</code>) makes larger diagrams far easier to edit.</p>
-
-  <h3>Layout is automatic and only loosely controllable</h3>
-  <p>You describe relationships, not positions. Beyond direction and subgraphs, there is limited influence over where things land, and adding one node can rearrange the whole diagram. Fighting the layout engine on a complex diagram usually means the diagram is trying to show too much — splitting it is the better fix.</p>
-
-  <h3>Comments use <code>%%</code></h3>
-  <p>Not <code>#</code>, not <code>//</code>. The comment must be on its own line; a trailing comment after a statement is parsed as part of it.</p>
-
-  <h3>Theme and contrast are not guaranteed</h3>
-  <p>Default colours can be illegible against a dark background, which is a common complaint when a diagram renders fine locally and is unreadable on a site in dark mode. Setting the theme explicitly in the diagram's init block, rather than relying on the host's default, keeps it readable wherever it ends up.</p>
-    </div>
-  </details>
-
-  <div class="related-tools"><h2>Related tools</h2><ul><li><a href="regex.html">Regex Tester</a></li><li><a href="curl.html">cURL → Code</a></li></ul></div></section>
+</section>
   <!-- K8S RESOURCE QUOTA CALCULATOR -->
 
   <!-- REST ENDPOINT MOCK GENERATOR -->
 
-
-
   <!-- .ENV FILE VALIDATOR -->
-
 
   <!-- NGINX CONFIG FORMATTER -->
 
-
   <!-- CRON NEXT RUN CALCULATOR -->
-
-
 
   <!-- FIND COMMAND BUILDER -->
 
-
   <!-- SED COMMAND BUILDER -->
-
-
 
 </main>
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="../assets/app.js?v=25"></script>
+<script src="../assets/app.js?v=30"></script>
 </body>
 </html>

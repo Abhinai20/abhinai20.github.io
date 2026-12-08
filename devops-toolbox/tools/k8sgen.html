@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="stylesheet" href="../assets/style.css?v=30">
 </head>
 <body>
 
@@ -128,57 +128,42 @@
     <a class="tab-btn" data-tool="sedbuilder" data-kw="linux unix shell sed" href="sedbuilder.html">sed Command Builder</a>
   </details>
 
-
 </nav>
 
 <main>
 
   <!-- SYNONYM REPHRASER -->
 
-
   <!-- YAML VALIDATOR -->
-
 
   <!-- TERRAFORM PLAN FORMATTER -->
 
-
   <!-- CRON EXPLAINER -->
-
 
   <!-- MARKDOWN TO WORD -->
 
-
   <!-- JSON <-> YAML -->
-
 
   <!-- KUBERNETES MANIFEST ANALYZER -->
 
-
   <!-- DOCKERFILE CHECKER -->
-
 
   <!-- JWT DECODER -->
 
-
   <!-- REGEX TESTER -->
-
 
   <!-- UNIX TIMESTAMP -->
 
-
   <!-- TIMEZONE CONVERTER -->
-
 
   <!-- CURL TO CODE -->
 
-
   <!-- CIDR CALCULATOR -->
-
 
   <!-- K8S QUANTITY CONVERTER -->
   <section class="tool-panel active" id="panel-k8sgen">
     <div class="panel-header"><h1>Kubernetes Manifest Generator</h1><button class="clear-btn" data-clear="k8sgen">Clear</button></div>
-    <p class="tool-desc"><code>kubectl create deployment --dry-run</code> gives you a Deployment and nothing else; stitching a matching Service and Ingress by hand is the actual chore. This emits all three, with resource requests, a readiness probe and a non-root <code>securityContext</code> already in place.</p>
+    <p class="tool-desc">Generate a matching Deployment, Service and Ingress in one go — with resource requests, a readiness probe and a non-root securityContext already set.</p>
     <div class="tool-grid">
       <div class="io-col">
         <label for="k8sgen-name">App name (RFC 1123 label)</label>
@@ -204,75 +189,30 @@
         <div id="k8sgen-result" class="result-box result-idle tf-output">Fill in the fields and click "Generate".</div>
       </div>
     </div>
-  <details class="ref-block">
-    <summary>The objects a service needs</summary>
-    <div class="ref-body">
-      <p>Running something on Kubernetes usually means three objects working together, each with a distinct job:</p>
-  <ul>
-    <li><strong>Deployment</strong> — declares the pod template and how many replicas, and manages rollouts.</li>
-    <li><strong>Service</strong> — gives those pods a stable name and virtual IP, selecting them by label.</li>
-    <li><strong>Ingress</strong> — routes external HTTP traffic to a Service by host and path.</li>
-  </ul>
-  <p>ConfigMaps and Secrets supply configuration, mounted as files or injected as environment variables.</p>
-    </div>
-  </details>
 
-  <details class="ref-block">
-    <summary>Gotchas worth knowing</summary>
-    <div class="ref-body">
-      <h3>Labels are the wiring, and they must match exactly</h3>
-  <p>A Service finds pods through <code>spec.selector</code> matching the pod template's labels — not the Deployment's own labels, which is the distinction people miss. One typo and the Service has no endpoints, presenting as connection refused rather than as a configuration error. <code>kubectl get endpoints &lt;service&gt;</code> showing none is the fastest confirmation.</p>
-
-  <h3><code>targetPort</code> and <code>port</code> are different things</h3>
-  <p><code>port</code> is what the Service listens on; <code>targetPort</code> is the container's port. Setting them to the same value out of habit works until they differ, and then traffic goes nowhere. Naming the container port and referring to it by name in the Service is more robust than repeating a number in two places.</p>
-
-  <h3>ConfigMap changes do not restart pods</h3>
-  <p>Updating a ConfigMap does not roll the Deployment. Values mounted as volumes update in place after a delay, but anything read at startup — and every environment variable — keeps the old value until the pod restarts. The common fix is to put a hash of the config in a pod annotation so that changing it naturally triggers a rollout.</p>
-
-  <h3>Secrets are base64, not encryption</h3>
-  <p>A Secret is encoded, not encrypted, and anyone who can read the object can read its contents. Committing one to git publishes the credential as surely as committing the plaintext would. Encryption at rest must be enabled on the cluster, and access controlled through RBAC, before a Secret is meaningfully secret.</p>
-
-  <h3>Namespace is easy to forget</h3>
-  <p>A manifest without an explicit namespace lands wherever the current context points, which is how objects end up in <code>default</code> and then cannot find each other. Cross-namespace DNS needs the fully qualified form, <code>service.namespace.svc.cluster.local</code> — the short name only resolves within the same namespace.</p>
-
-  <h3>Generated manifests need review, not just application</h3>
-  <p>A generator gives you a correct skeleton, not a production-ready object. Resource requests, probes, security context, replica count and disruption budgets all depend on what the workload actually does, and none can be inferred from an image name. Treat generated YAML as a first draft.</p>
-    </div>
-  </details>
-
-  <div class="related-tools"><h2>Related tools</h2><ul><li><a href="k8slint.html">K8s Manifest Analyzer</a></li><li><a href="k8squantity.html">K8s Quantity Converter</a></li><li><a href="resourcequota.html">K8s Resource Quota Calculator</a></li></ul></div></section>
+</section>
 
   <!-- CHMOD CALCULATOR -->
 
-
   <!-- XML FORMATTER -->
-
 
   <!-- CIDR OVERLAP CHECKER -->
 
-
   <!-- URL ANALYZER -->
-
 
   <!-- HTTP STATUS EXPLORER -->
 
-
   <!-- SQL FORMATTER -->
-
 
   <!-- XML <-> JSON -->
 
-
   <!-- JSON SCHEMA GENERATOR -->
-
 
   <!-- SECRET SCANNER -->
 
   <!-- CRON BUILDER -->
 
-
   <!-- TLS CERTIFICATE DECODER -->
-
 
   <!-- MERMAID DIAGRAM PREVIEW -->
 
@@ -280,35 +220,26 @@
 
   <!-- REST ENDPOINT MOCK GENERATOR -->
 
-
-
   <!-- .ENV FILE VALIDATOR -->
-
 
   <!-- NGINX CONFIG FORMATTER -->
 
-
   <!-- CRON NEXT RUN CALCULATOR -->
-
-
 
   <!-- FIND COMMAND BUILDER -->
 
-
   <!-- SED COMMAND BUILDER -->
-
-
 
 </main>
 </div>
 
 <footer class="site-footer">
-  <p>Built for engineers who are tired of copy-pasting things into sketchy third-party sites. No data leaves your browser — every tool here runs entirely client-side. More tools added regularly.</p>
+  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.11/lib/marked.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script src="../assets/app.js?v=25"></script>
+<script src="../assets/app.js?v=30"></script>
 </body>
 </html>
