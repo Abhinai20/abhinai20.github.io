@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -198,16 +198,21 @@
         <div id="subnetplanner-result" class="result-box result-idle tf-output">Enter a CIDR and click "Plan subnets".</div>
       </div>
     </div>
-  <h2>Planning VPC address space</h2>
-  <p>Subnet layout is one of the few cloud decisions that is genuinely hard to change later, so it is worth spending time on before the first resource is created.</p>
+  <details class="ref-block">
+    <summary>Planning VPC address space</summary>
+    <div class="ref-body">
+      <p>Subnet layout is one of the few cloud decisions that is genuinely hard to change later, so it is worth spending time on before the first resource is created.</p>
   <p>The usual shape is a VPC CIDR divided per availability zone, and within each zone a public subnet for load balancers and NAT, and a private subnet for compute and databases. Three availability zones is the common baseline, which means at least six subnets.</p>
 
   <h3>A workable default</h3>
   <p>A <code>/16</code> VPC split into <code>/20</code> subnets gives sixteen blocks of roughly 4,000 addresses — enough for three zones of public and private subnets with plenty spare for later tiers. Generous sizing costs nothing: unused private address space is free.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>AWS reserves five addresses per subnet</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>AWS reserves five addresses per subnet</h3>
   <p>Not two. The network address, the broadcast address, and the first three usable addresses are taken by the VPC router, DNS, and a reserved slot. A <code>/28</code> therefore yields 11 usable addresses rather than 14, which is exactly the size where it hurts.</p>
 
   <h3>A VPC CIDR cannot be shrunk</h3>
@@ -224,6 +229,8 @@
 
   <h3>Leave gaps between allocations</h3>
   <p>Allocating contiguously means the next subnet has nowhere to grow. Leaving a block spare after each tier costs nothing in a private range and makes later expansion a change rather than a migration.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="cidr.html">CIDR Calculator</a></li><li><a href="cidroverlap.html">CIDR Overlap Checker</a></li><li><a href="k8sgen.html">K8s Manifest Generator</a></li></ul></div></section>
 

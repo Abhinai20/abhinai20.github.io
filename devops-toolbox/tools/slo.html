@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -201,8 +201,10 @@
         <div id="slo-result" class="result-box result-idle tf-output">Enter a target and click "Calculate".</div>
       </div>
     </div>
-  <h2>SLI, SLO, SLA and the error budget</h2>
-  <ul>
+  <details class="ref-block">
+    <summary>SLI, SLO, SLA and the error budget</summary>
+    <div class="ref-body">
+      <ul>
     <li>An <strong>SLI</strong> is the measurement — the proportion of requests served successfully, or under some latency threshold.</li>
     <li>An <strong>SLO</strong> is the target for that measurement, such as 99.9% over 30 days.</li>
     <li>An <strong>SLA</strong> is a contract with consequences, usually set looser than the internal SLO.</li>
@@ -218,10 +220,13 @@
     <li>99.99% — about 4 minutes 23 seconds.</li>
   </ul>
   <p>Reading those numbers out loud is the fastest way to settle an argument about targets. Four minutes a month leaves no room for a manual response — it requires automated failover, which is a budget decision as much as an engineering one.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>The error budget is meant to be spent</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>The error budget is meant to be spent</h3>
   <p>A team consistently at 100% availability against a 99.9% target is being too conservative — the budget exists to be exchanged for release velocity. Its real purpose is as a shared decision rule: budget remaining means ship, budget exhausted means stop feature work and fix reliability. Without that agreement in advance, an SLO is just a number on a dashboard.</p>
 
   <h3>Averages hide the failures users notice</h3>
@@ -235,6 +240,8 @@
 
   <h3>Alert on burn rate, not on the threshold</h3>
   <p>Alerting when the monthly SLO is breached tells you after it is too late; alerting on every brief dip produces noise nobody reads. Burn-rate alerts fire when the budget is being consumed fast enough to matter — a fast burn paging immediately, a slow burn raising a ticket. That distinction is what makes the alerts actionable.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="k8sgen.html">K8s Manifest Generator</a></li><li><a href="resourcequota.html">K8s Resource Quota Calculator</a></li><li><a href="timestamp.html">Unix Timestamp Converter</a></li></ul></div></section>
 

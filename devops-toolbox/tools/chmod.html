@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -196,8 +196,10 @@
     </div>
     <label style="margin-top:16px;">Result</label>
     <div id="chmod-result" class="result-box result-idle">Use either field above.</div>
-  <h2>How Unix permissions work</h2>
-  <p>Every file and directory carries three permission sets: one for the owning user, one for the owning group, and one for everyone else. Each set has three bits — read, write and execute — which is why permissions are usually written as three octal digits.</p>
+  <details class="ref-block">
+    <summary>How Unix permissions work</summary>
+    <div class="ref-body">
+      <p>Every file and directory carries three permission sets: one for the owning user, one for the owning group, and one for everyone else. Each set has three bits — read, write and execute — which is why permissions are usually written as three octal digits.</p>
   <ul>
     <li><code>4</code> — read (<code>r</code>)</li>
     <li><code>2</code> — write (<code>w</code>)</li>
@@ -213,10 +215,13 @@
     <li><code>700</code> — a private directory only the owner may enter.</li>
     <li><code>775</code> — a shared directory for a team, writable by the group.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>On a directory, execute means "enter", not "run"</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>On a directory, execute means "enter", not "run"</h3>
   <p>The <code>x</code> bit on a directory controls whether you may traverse into it and reach what is inside. Read without execute lets you list the names in a directory but not open anything within it; execute without read lets you open a file whose exact path you already know, but not list the contents. This is why <code>755</code> is normal for a directory even though nothing in it is a program.</p>
 
   <h3><code>chmod -R 755</code> makes every file executable</h3>
@@ -232,6 +237,8 @@
 
   <h3>Permissions are not ownership</h3>
   <p>chmod changes what the owner, group and others may do; it never changes who the owner or group <em>is</em>. If the right answer is "this should belong to a different user", that is <code>chown</code>. Granting <code>777</code> to work around an ownership problem is the reflex worth resisting — it makes the file writable by every account on the system, including any service that gets compromised.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="jwt.html">JWT Decoder</a></li><li><a href="secretscanner.html">Secret Scanner</a></li></ul></div></section>
 

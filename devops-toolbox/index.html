@@ -37,7 +37,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="assets/style.css?v=27">
+<link rel="stylesheet" href="assets/style.css?v=28">
 </head>
 <body>
 
@@ -258,20 +258,8 @@ spec:
     <p>Thirty-six small tools for the things that come up while working with infrastructure — decoding a certificate, working out why a cron expression fires when it does, checking whether two CIDR ranges collide, reading a Terraform plan, converting between YAML and JSON. No accounts, no limits, no upsell.</p>
 
     <h2>Everything runs in your browser</h2>
-    <p>This is the part worth knowing. With one clearly marked exception, every tool here does its work locally in JavaScript. Nothing you paste is uploaded, logged or stored anywhere, because there is no server involved in the processing at all — you can disconnect from the network and the tools keep working.</p>
-    <p>That matters more in this domain than in most. The things you would naturally paste into a DevOps tool are exactly the things that should not be pasted into a stranger's web form: a Kubernetes manifest with environment variables in it, an IAM policy that describes your account structure, a JWT from a real session, a certificate chain, a <code>.env</code> file. Plenty of online formatters and decoders send all of that to a backend, and a surprising number say nothing about what happens to it afterwards.</p>
-    <p>The single exception is the AI Rephraser, which cannot work locally because it needs a language model. Its page says so plainly, and it is the only tool that transmits anything.</p>
-
-    <h2>What is here</h2>
-    <p><strong>Kubernetes</strong> — manifest analyzer, manifest generator, kubectl JSONPath tester, quantity converter for CPU and memory units, resource quota calculator.</p>
-    <p><strong>Networking</strong> — CIDR calculator, CIDR overlap checker, VPC subnet planner, TLS certificate decoder, nginx config formatter.</p>
-    <p><strong>Cloud and IaC</strong> — IAM policy analyzer, Terraform plan formatter, Dockerfile best-practices checker, version constraint checker, SLO and error budget calculator.</p>
-    <p><strong>Formats</strong> — YAML validator, JSON ↔ YAML, XML ↔ JSON, JSON Schema generator, config diff, Markdown → Word, Mermaid preview.</p>
-    <p><strong>Shell and scheduling</strong> — cron explainer, cron builder, cron next-run calculator, find command builder, sed command builder, chmod calculator, cURL → code generator.</p>
-    <p><strong>Security and debugging</strong> — JWT decoder, secret scanner, regex tester, Unix timestamp converter, timezone converter, .env validator, REST endpoint mock generator.</p>
-
-    <h2>Why these particular tools</h2>
-    <p>Each one exists because it answers a question that is quicker to look up than to reason about, and that is easy to get subtly wrong from memory — whether <code>1Gi</code> and <code>1G</code> are the same number, whether <code>-/+</code> in a Terraform plan means your database is about to be replaced, whether a cron expression with both a day-of-month and a day-of-week runs on the intersection or the union of the two. Each tool page includes a short reference section covering the mistakes that actually cause incidents, not just the syntax.</p>
+    <p>With one clearly marked exception, every tool here does its work locally in JavaScript. Nothing you paste is uploaded, logged or stored, and the tools keep working with the network disconnected. That matters here: a Kubernetes manifest with environment variables in it, an IAM policy describing your account structure, a JWT from a real session or a <code>.env</code> file are exactly the things that should not go into a stranger’s web form.</p>
+    <p>The exception is the AI Rephraser, which needs a language model and so sends your text off-device. Its page says so plainly, and it is the only tool that transmits anything.</p>
   </section>
 
 </main>

@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -166,13 +166,18 @@
         <pre id="jy-result" class="result-box result-idle tf-output">Paste JSON or YAML, then pick a direction.</pre>
       </div>
     </div>
-  <h2>How the two formats relate</h2>
-  <p>YAML 1.2 is a superset of JSON, which means any valid JSON document is already valid YAML and converting one way is lossless. Going the other direction is not always, because YAML has features JSON has no way to express: comments, anchors and aliases, multiple documents in one file, and several scalar styles.</p>
+  <details class="ref-block">
+    <summary>How the two formats relate</summary>
+    <div class="ref-body">
+      <p>YAML 1.2 is a superset of JSON, which means any valid JSON document is already valid YAML and converting one way is lossless. Going the other direction is not always, because YAML has features JSON has no way to express: comments, anchors and aliases, multiple documents in one file, and several scalar styles.</p>
   <p>In practice the conversion people want is "make this configuration readable" or "feed this config to a tool that only speaks JSON", and both work fine as long as you know what YAML is doing with your unquoted values.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>The Norway problem</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>The Norway problem</h3>
   <p>Under YAML 1.1 rules, which many parsers still follow, the unquoted scalars <code>y</code>, <code>n</code>, <code>yes</code>, <code>no</code>, <code>on</code> and <code>off</code> are booleans. A country list containing <code>NO</code> for Norway yields <code>false</code>. The same rule turns a config value of <code>on</code> into <code>true</code>. Quote any string that could be mistaken for a boolean, and be deliberate about it in generated files.</p>
 
   <h3>Version numbers lose their meaning</h3>
@@ -190,6 +195,8 @@
 
   <h3>Multi-document files</h3>
   <p>YAML allows several documents in one file separated by <code>---</code>, which Kubernetes manifests use constantly. JSON has no equivalent, so such a file converts to an array of objects or has to be split. A converter handed a multi-document file that returns only the first document has silently dropped the rest.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="../index.html">YAML Validator</a></li><li><a href="md2word.html">Markdown → Word</a></li></ul></div></section>
 

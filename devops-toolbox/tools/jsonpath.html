@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -192,8 +192,10 @@
         <div id="jsonpath-result" class="result-box result-idle">Enter an expression and click "Evaluate".</div>
       </div>
     </div>
-  <h2>kubectl JSONPath syntax</h2>
-  <p>JSONPath lets you pull specific fields out of kubectl output instead of parsing it with text tools. The basics:</p>
+  <details class="ref-block">
+    <summary>kubectl JSONPath syntax</summary>
+    <div class="ref-body">
+      <p>JSONPath lets you pull specific fields out of kubectl output instead of parsing it with text tools. The basics:</p>
   <ul>
     <li><code>{.items[*].metadata.name}</code> — the name of every item.</li>
     <li><code>{.items[0].spec.containers[*].image}</code> — every image in the first item.</li>
@@ -202,10 +204,13 @@
     <li><code>{.metadata.annotations['kubernetes\.io/description']}</code> — a key containing a dot must be escaped.</li>
   </ul>
   <p>Use it as <code>kubectl get pods -o jsonpath='...'</code>. The surrounding single quotes keep the shell out of it.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>kubectl's JSONPath is not standard JSONPath</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>kubectl's JSONPath is not standard JSONPath</h3>
   <p>It is a Go implementation with its own dialect. <code>$</code> is optional, <code>range</code>/<code>end</code> exist and are not in the original spec, and several filter and script expressions from other JSONPath libraries are unsupported. An expression copied from a general JSONPath tester frequently fails here, and vice versa.</p>
 
   <h3>Dots in keys must be escaped</h3>
@@ -222,6 +227,8 @@
 
   <h3>Consider <code>-o custom-columns</code> instead</h3>
   <p>For the common case of "show me these three fields as a table", custom-columns is shorter and more readable than the equivalent range expression: <code>-o custom-columns=NAME:.metadata.name,PHASE:.status.phase</code>. Reach for JSONPath when you need filtering or a format custom-columns cannot express.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="k8slint.html">K8s Manifest Analyzer</a></li><li><a href="jsonyaml.html">JSON ↔ YAML</a></li><li><a href="jsonschema.html">JSON Schema Generator</a></li></ul></div></section>
 

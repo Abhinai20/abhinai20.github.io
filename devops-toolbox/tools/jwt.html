@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -172,8 +172,10 @@
         <pre id="jwt-result" class="result-box result-idle tf-output">Paste a JWT and click "Decode".</pre>
       </div>
     </div>
-  <h2>What a JWT actually contains</h2>
-  <p>A JSON Web Token is three base64url-encoded segments joined by dots: <code>header.payload.signature</code>. The header says which algorithm signed it, the payload carries the claims, and the signature is what makes the first two trustworthy.</p>
+  <details class="ref-block">
+    <summary>What a JWT actually contains</summary>
+    <div class="ref-body">
+      <p>A JSON Web Token is three base64url-encoded segments joined by dots: <code>header.payload.signature</code>. The header says which algorithm signed it, the payload carries the claims, and the signature is what makes the first two trustworthy.</p>
   <p>The important consequence of that structure: the payload is <em>encoded</em>, not encrypted. Anyone holding the token can read every claim in it without any key at all — which is exactly what this decoder does, entirely in your browser.</p>
 
   <h3>Standard claims</h3>
@@ -186,10 +188,13 @@
     <li><code>iat</code> — when it was issued.</li>
     <li><code>jti</code> — a unique id, used to revoke or de-duplicate.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Decoding is not verifying</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Decoding is not verifying</h3>
   <p>This is the mistake that matters. Reading the claims out of a token tells you what it says, not whether it is genuine. Anyone can craft a token with <code>"admin": true</code> in the payload. Only checking the signature against the issuer's key proves the token was issued by whom it claims and has not been altered since. Never make an authorisation decision from a decoded payload alone.</p>
 
   <h3><code>alg: none</code> and algorithm confusion</h3>
@@ -206,6 +211,8 @@
 
   <h3>base64url is not base64</h3>
   <p>JWT segments use the URL-safe alphabet: <code>-</code> and <code>_</code> instead of <code>+</code> and <code>/</code>, and the trailing <code>=</code> padding is stripped. A plain base64 decoder will often fail or produce garbage on a token, which is a common source of confusion when decoding one by hand.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="chmod.html">chmod Calculator</a></li><li><a href="secretscanner.html">Secret Scanner</a></li></ul></div></section>
 

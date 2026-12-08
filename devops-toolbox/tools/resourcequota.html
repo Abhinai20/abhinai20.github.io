@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -231,18 +231,23 @@
         <div id="resourcequota-result" class="result-box result-idle">Paste quantities and click "Sum".</div>
       </div>
     </div>
-  <h2>How quotas and limits fit together</h2>
-  <p>Three objects control resource consumption in a namespace, and they do different jobs:</p>
+  <details class="ref-block">
+    <summary>How quotas and limits fit together</summary>
+    <div class="ref-body">
+      <p>Three objects control resource consumption in a namespace, and they do different jobs:</p>
   <ul>
     <li><strong>ResourceQuota</strong> caps the namespace in aggregate — total CPU, total memory, and counts of objects such as pods or services.</li>
     <li><strong>LimitRange</strong> applies per container: default requests and limits for anything that does not specify its own, plus minimum and maximum bounds.</li>
     <li><strong>Pod requests and limits</strong> are what an individual workload asks for and is held to.</li>
   </ul>
   <p>A quota without a LimitRange is the usual misconfiguration, because of how the two interact.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>A CPU or memory quota makes requests mandatory</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>A CPU or memory quota makes requests mandatory</h3>
   <p>Once a ResourceQuota sets <code>requests.cpu</code> or <code>limits.memory</code>, every pod created in that namespace must declare the corresponding value — otherwise it is rejected outright. Applying a quota to a namespace full of existing manifests that omit resources will break the next deployment of every one of them. A LimitRange supplying defaults prevents this, which is why the two are normally introduced together.</p>
 
   <h3>Quota is checked at admission, not continuously</h3>
@@ -259,6 +264,8 @@
 
   <h3>Quota is per namespace, scheduling is per node</h3>
   <p>Staying inside quota says nothing about whether any single node has room for a given pod. A namespace with generous quota can still have pods stuck Pending because no node has a contiguous block of the requested size, which is a bin-packing problem rather than a quota one.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="k8slint.html">K8s Manifest Analyzer</a></li><li><a href="dockerlint.html">Dockerfile Checker</a></li><li><a href="k8squantity.html">K8s Quantity Converter</a></li></ul></div></section>
   <!-- REST ENDPOINT MOCK GENERATOR -->

@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -181,13 +181,18 @@
         <div id="tz-result" class="result-box result-idle">Pick a date/time and click "Convert".</div>
       </div>
     </div>
-  <h2>How timezones are identified</h2>
-  <p>There are two ways to name a zone, and only one of them is safe. IANA identifiers like <code>Asia/Kolkata</code>, <code>Europe/London</code> and <code>America/New_York</code> name a <em>region</em> whose rules are maintained over time. Abbreviations like IST, CST and BST are display labels with no authority behind them.</p>
+  <details class="ref-block">
+    <summary>How timezones are identified</summary>
+    <div class="ref-body">
+      <p>There are two ways to name a zone, and only one of them is safe. IANA identifiers like <code>Asia/Kolkata</code>, <code>Europe/London</code> and <code>America/New_York</code> name a <em>region</em> whose rules are maintained over time. Abbreviations like IST, CST and BST are display labels with no authority behind them.</p>
   <p>An offset such as <code>+05:30</code> describes a moment, not a place: it tells you the difference from UTC right then, but not what the difference will be in June. Store the IANA identifier when you need to reason about future times, and the offset only when recording what already happened.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Abbreviations are ambiguous</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Abbreviations are ambiguous</h3>
   <p>IST is India Standard Time (+05:30), Irish Standard Time (+01:00) and Israel Standard Time (+02:00). CST covers US Central, China Standard and Cuba Standard — a spread of fourteen hours. Parsing a timestamp that ends in a three-letter abbreviation is guessing, and the guess is usually "whatever the library's table happens to list first".</p>
 
   <h3>UTC offsets are not fixed properties of a place</h3>
@@ -204,6 +209,8 @@
 
   <h3>Keep the tz database current</h3>
   <p>Zone rules ship as data, not code — the IANA database is updated several times a year. A container image or runtime pinned long ago will convert future dates with stale rules and be quietly wrong after a transition date changes. Updating the tzdata package is part of routine patching, not an optional extra.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="cron.html">Cron Explainer</a></li><li><a href="cronbuilder.html">Cron Builder</a></li><li><a href="timestamp.html">Unix Timestamp</a></li><li><a href="cronnext.html">Cron Next Run Calculator</a></li></ul></div></section>
 

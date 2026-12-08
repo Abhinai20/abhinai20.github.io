@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -192,13 +192,18 @@
         <div id="structdiff-result" class="result-box result-idle tf-output">Paste both sides and click "Compare".</div>
       </div>
     </div>
-  <h2>Why a structural diff beats a text diff</h2>
-  <p>A line-based diff compares characters, so it reports differences that do not exist and misses ones that do. Reformatting a file, reordering keys, or changing indentation produces a wall of changes with no semantic content — while a genuine change buried in a reformatted block is easy to miss entirely.</p>
+  <details class="ref-block">
+    <summary>Why a structural diff beats a text diff</summary>
+    <div class="ref-body">
+      <p>A line-based diff compares characters, so it reports differences that do not exist and misses ones that do. Reformatting a file, reordering keys, or changing indentation produces a wall of changes with no semantic content — while a genuine change buried in a reformatted block is easy to miss entirely.</p>
   <p>A structural diff parses both documents first and compares the resulting data, so key order and whitespace stop mattering and what you see is what actually changed.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Object key order is meaningless, array order is not</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Object key order is meaningless, array order is not</h3>
   <p>Two objects with the same pairs in a different order are equal. Two arrays with the same elements in a different order are <em>not</em> — and sometimes the order genuinely matters, as with nginx location blocks, IAM statement evaluation, or an ordered pipeline. A tool that normalises array order will hide real differences; one that does not will report noise when the order is irrelevant. Know which case you are in.</p>
 
   <h3>Type changes hide inside equal-looking values</h3>
@@ -215,6 +220,8 @@
 
   <h3>Diffing rendered output, not templates</h3>
   <p>For Helm or Kustomize, comparing the templates tells you little; comparing the rendered manifests tells you what will actually be applied. Rendering both sides first and diffing the output is how you catch a values change that silently altered something three levels down.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="jsonyaml.html">JSON ↔ YAML</a></li><li><a href="k8slint.html">K8s Manifest Analyzer</a></li><li><a href="jsonschema.html">JSON Schema Generator</a></li></ul></div></section>
 

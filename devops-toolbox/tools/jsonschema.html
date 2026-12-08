@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -214,8 +214,10 @@
         <pre id="jsonschema-result" class="result-box result-idle tf-output">Paste sample JSON and click "Generate Schema".</pre>
       </div>
     </div>
-  <h2>How JSON Schema describes data</h2>
-  <p>A schema is itself JSON, describing the shape another document must have. The core keywords:</p>
+  <details class="ref-block">
+    <summary>How JSON Schema describes data</summary>
+    <div class="ref-body">
+      <p>A schema is itself JSON, describing the shape another document must have. The core keywords:</p>
   <ul>
     <li><code>type</code> — <code>object</code>, <code>array</code>, <code>string</code>, <code>number</code>, <code>integer</code>, <code>boolean</code>, <code>null</code>.</li>
     <li><code>properties</code> — the schema for each named field of an object.</li>
@@ -225,10 +227,13 @@
     <li><code>format</code> — a semantic hint such as <code>email</code>, <code>uri</code> or <code>date-time</code>.</li>
     <li><code>additionalProperties</code> — whether fields not listed are allowed.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Listing a property does not make it required</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Listing a property does not make it required</h3>
   <p>This catches nearly everyone once. <code>properties</code> only says "if this field appears, it must look like this" — an empty object validates against a schema with a dozen properties. Requiring a field means naming it in the separate <code>required</code> array, and forgetting that produces a schema that accepts almost anything.</p>
 
   <h3><code>additionalProperties</code> defaults to true</h3>
@@ -245,6 +250,8 @@
 
   <h3>A generated schema is a starting point</h3>
   <p>Inferring a schema from a sample captures the shape of that sample, not your intent: optional fields that happened to be present become required, an enum is missed, and a nullable field looks non-nullable. Generation saves the typing; the constraints still need a human.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="../index.html">YAML Validator</a></li><li><a href="jsonyaml.html">JSON ↔ YAML</a></li></ul></div></section>
 

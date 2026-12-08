@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -268,8 +268,10 @@
         <pre id="sedbuilder-result" class="result-box result-idle tf-output">Fill in the fields above and click "Build Command".</pre>
       </div>
     </div>
-  <h2>sed basics</h2>
-  <p>The overwhelming majority of sed usage is one command: substitute. <code>sed 's/old/new/'</code> replaces the first match on each line; adding <code>g</code> replaces every match on the line.</p>
+  <details class="ref-block">
+    <summary>sed basics</summary>
+    <div class="ref-body">
+      <p>The overwhelming majority of sed usage is one command: substitute. <code>sed 's/old/new/'</code> replaces the first match on each line; adding <code>g</code> replaces every match on the line.</p>
   <ul>
     <li><code>s/a/b/g</code> — replace all occurrences on each line.</li>
     <li><code>s/a/b/2</code> — replace only the second occurrence on each line.</li>
@@ -279,10 +281,13 @@
     <li><code>d</code> — delete matching lines, as in <code>sed '/^#/d'</code>.</li>
     <li><code>-E</code> — extended regex, so <code>+</code>, <code>?</code> and <code>()</code> need no backslashes.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3><code>-i</code> is not portable</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3><code>-i</code> is not portable</h3>
   <p>This is the one that breaks CI. GNU sed accepts <code>sed -i 's/a/b/' file</code>; BSD sed on macOS requires an argument for the backup suffix, so the same command consumes the next token as the suffix and fails confusingly. <code>sed -i '' 's/a/b/' file</code> works on macOS and breaks on Linux. For a script that must run on both, write to a temporary file and move it, or use <code>perl -pi -e</code>, which behaves consistently.</p>
 
   <h3>The delimiter does not have to be a slash</h3>
@@ -299,6 +304,8 @@
 
   <h3>Editing config files in place is a liability</h3>
   <p>A sed command that rewrites configuration is fine once and dangerous repeatedly: run twice it may double-apply, and on a file whose format drifted it can produce something subtly invalid that only fails at restart. Where the file is managed, change the source of truth and regenerate rather than patching the output.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="findbuilder.html">find Command Builder</a></li><li><a href="regex.html">Regex Tester</a></li></ul></div></section>
 

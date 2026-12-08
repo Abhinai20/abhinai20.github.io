@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -236,18 +236,23 @@
         <pre id="nginxfmt-result" class="result-box result-idle tf-output">Paste an nginx config and click "Format".</pre>
       </div>
     </div>
-  <h2>How an nginx config is organised</h2>
-  <p>Configuration nests in blocks, and a directive's meaning depends on which block it sits in. The usual hierarchy is <code>http</code> → <code>server</code> → <code>location</code>, with most directives inherited downward and overridable at each level.</p>
+  <details class="ref-block">
+    <summary>How an nginx config is organised</summary>
+    <div class="ref-body">
+      <p>Configuration nests in blocks, and a directive's meaning depends on which block it sits in. The usual hierarchy is <code>http</code> → <code>server</code> → <code>location</code>, with most directives inherited downward and overridable at each level.</p>
   <ul>
     <li><code>server</code> — one virtual host, selected by <code>listen</code> and <code>server_name</code>.</li>
     <li><code>location</code> — a URI path rule inside a server.</li>
     <li><code>upstream</code> — a named pool of backends for proxying.</li>
     <li>Every directive ends with a semicolon; blocks use braces.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Location matching is not top to bottom</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Location matching is not top to bottom</h3>
   <p>This is the big one. nginx does not take the first matching location — it applies a precedence order: exact matches (<code>=</code>) first, then the longest matching literal prefix, then regular expressions in file order, then the longest prefix as a fallback. A regex location placed below a prefix one can still win. Reordering the file to fix routing usually means the precedence rules are being misread.</p>
 
   <h3><code>root</code> and <code>alias</code> treat the trailing slash differently</h3>
@@ -264,6 +269,8 @@
 
   <h3>Proxying loses the original client details</h3>
   <p>Without explicit <code>proxy_set_header</code> lines, the backend sees nginx as the client: the real IP, the original host and the scheme are all lost, which breaks redirect generation and logging. Setting <code>Host</code>, <code>X-Real-IP</code>, <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code> is part of any proxy block — and the backend must be configured to trust them only from nginx, or they become spoofable.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="regex.html">Regex Tester</a></li><li><a href="curl.html">cURL → Code</a></li></ul></div></section>
 

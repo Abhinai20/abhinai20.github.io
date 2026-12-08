@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -239,13 +239,18 @@
         <div id="cronnext-result" class="result-box result-idle">Enter a cron expression and click "Show Next Runs".</div>
       </div>
     </div>
-  <h2>Verifying when a schedule will actually fire</h2>
-  <p>Calculating the next few run times is the fastest way to check an expression means what you think. It catches the mistakes reading the syntax does not — a schedule that is an order of magnitude more frequent than intended, or one that will not fire for another eleven months.</p>
+  <details class="ref-block">
+    <summary>Verifying when a schedule will actually fire</summary>
+    <div class="ref-body">
+      <p>Calculating the next few run times is the fastest way to check an expression means what you think. It catches the mistakes reading the syntax does not — a schedule that is an order of magnitude more frequent than intended, or one that will not fire for another eleven months.</p>
   <p>Two patterns are worth testing every time: the gap between consecutive runs, and the first run after a month or year boundary.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>A missing field makes it far more frequent</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>A missing field makes it far more frequent</h3>
   <p>The classic error is writing <code>0 2 * *</code> meaning "2am daily" and getting four fields instead of five. Depending on the parser, that is either an error or a schedule that runs every hour. The inverse is just as common: <code>* 2 * * *</code> runs sixty times between 02:00 and 02:59, not once at 2am.</p>
 
   <h3>Day-of-month and day-of-week combine as OR</h3>
@@ -262,6 +267,8 @@
 
   <h3>Catch-up behaviour varies</h3>
   <p>If the machine was off at the scheduled time, plain cron does nothing — the run is simply lost. <code>anacron</code> and systemd timers with <code>Persistent=true</code> will run the job once the system is back. Kubernetes CronJobs behave differently again, with <code>startingDeadlineSeconds</code> deciding whether a missed run is attempted. Knowing which you are using determines whether "it did not run" is a bug or the documented behaviour.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="cron.html">Cron Explainer</a></li><li><a href="cronbuilder.html">Cron Builder</a></li><li><a href="timestamp.html">Unix Timestamp</a></li><li><a href="timezone.html">Timezone Converter</a></li></ul></div></section>
 

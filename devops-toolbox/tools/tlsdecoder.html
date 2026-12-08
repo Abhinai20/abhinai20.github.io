@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -222,8 +222,10 @@
         <pre id="tlsdecoder-result" class="result-box result-idle tf-output">Paste a PEM certificate and click "Decode".</pre>
       </div>
     </div>
-  <h2>What is inside a certificate</h2>
-  <p>An X.509 certificate binds a public key to one or more names, signed by a certificate authority. The fields that matter day to day:</p>
+  <details class="ref-block">
+    <summary>What is inside a certificate</summary>
+    <div class="ref-body">
+      <p>An X.509 certificate binds a public key to one or more names, signed by a certificate authority. The fields that matter day to day:</p>
   <ul>
     <li><strong>Subject</strong> — who the certificate is for. The <code>CN</code> within it is the legacy name field.</li>
     <li><strong>Subject Alternative Name</strong> — the list of hostnames the certificate is actually valid for.</li>
@@ -232,10 +234,13 @@
     <li><strong>Key Usage / Extended Key Usage</strong> — what the certificate may be used for, such as server authentication.</li>
     <li><strong>Serial number and fingerprint</strong> — identifiers for pinning and revocation.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>CN is ignored by modern clients</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>CN is ignored by modern clients</h3>
   <p>Browsers stopped honouring Common Name for hostname matching years ago; only the Subject Alternative Name list counts. A certificate whose CN is right but whose SAN omits the hostname will fail validation with an error that looks nonsensical if you are reading the CN. Check the SAN first, always.</p>
 
   <h3>A missing intermediate is the classic failure</h3>
@@ -255,6 +260,8 @@
 
   <h3>PEM and DER are the same data</h3>
   <p>PEM is base64 with <code>-----BEGIN CERTIFICATE-----</code> markers; DER is the raw binary. Tools disagree about which they accept, and a <code>.crt</code> file may be either. Converting between them changes nothing about the certificate itself.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="jwt.html">JWT Decoder</a></li><li><a href="chmod.html">chmod Calculator</a></li></ul></div></section>
 

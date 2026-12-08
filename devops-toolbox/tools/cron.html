@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -161,8 +161,10 @@
       <strong>Field order:</strong> <code>minute hour day-of-month month day-of-week</code>
     </div>
 
-    <h2>Cron syntax reference</h2>
-    <p>A standard crontab line has five time fields followed by the command to run. Each field accepts a single value, a list, a range, or a step.</p>
+  <details class="ref-block">
+    <summary>Cron syntax reference</summary>
+    <div class="ref-body">
+      <p>A standard crontab line has five time fields followed by the command to run. Each field accepts a single value, a list, a range, or a step.</p>
     <ul>
       <li><code>minute</code> — 0–59</li>
       <li><code>hour</code> — 0–23, on a 24-hour clock</li>
@@ -191,10 +193,13 @@
       <li><code>0 0 1 * *</code> — midnight on the first of each month.</li>
       <li><code>15 3 * * 0</code> — 03:15 every Sunday.</li>
     </ul>
+    </div>
+  </details>
 
-    <h2>Gotchas worth knowing</h2>
-
-    <h3>Day-of-month and day-of-week are OR'd, not AND'd</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Day-of-month and day-of-week are OR'd, not AND'd</h3>
     <p>This is the single most misunderstood part of cron. When <em>both</em> the day-of-month and day-of-week fields are restricted — neither is <code>*</code> — the job runs when <em>either</em> matches, not when both do.</p>
     <p>So <code>0 0 13 * 5</code> does not mean "Friday the 13th". It means midnight on the 13th of every month, <em>and also</em> midnight every Friday. If you want a job to run only on a weekday that is also a particular date, you have to test for it inside the command itself rather than in the schedule.</p>
 
@@ -212,6 +217,9 @@
 
     <h3>Six fields means something else</h3>
     <p>If an expression has six fields rather than five, it is probably not Unix crontab. Spring's scheduler and several container platforms put <em>seconds</em> first; Quartz uses a sixth field for the year and supports <code>?</code>, <code>L</code> and <code>W</code> that standard cron does not. Checking the field count first saves a lot of confusion.</p>
+    </div>
+  </details>
+
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="cronbuilder.html">Cron Builder</a></li><li><a href="timestamp.html">Unix Timestamp</a></li><li><a href="timezone.html">Timezone Converter</a></li><li><a href="cronnext.html">Cron Next Run Calculator</a></li></ul></div></section>
 
   <!-- MARKDOWN TO WORD -->

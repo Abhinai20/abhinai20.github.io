@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -286,8 +286,10 @@
         <pre id="findbuilder-result" class="result-box result-idle tf-output">Fill in the filters above and click "Build Command".</pre>
       </div>
     </div>
-  <h2>How find is structured</h2>
-  <p>A find command reads as <code>find [where] [tests] [action]</code> — the starting path, then conditions, then what to do with matches. Everything after the path is evaluated left to right, which matters more than it first appears.</p>
+  <details class="ref-block">
+    <summary>How find is structured</summary>
+    <div class="ref-body">
+      <p>A find command reads as <code>find [where] [tests] [action]</code> — the starting path, then conditions, then what to do with matches. Everything after the path is evaluated left to right, which matters more than it first appears.</p>
   <ul>
     <li><code>-name '*.log'</code> — match the filename; <code>-iname</code> ignores case. Quote the pattern so the shell does not expand it first.</li>
     <li><code>-type f</code> / <code>-type d</code> / <code>-type l</code> — regular files, directories, symlinks.</li>
@@ -296,10 +298,13 @@
     <li><code>-maxdepth 1</code> — do not descend. Place it before other tests.</li>
     <li><code>-exec cmd {} +</code> — run a command on the matches.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3><code>-exec ... +</code> beats <code>-exec ... \;</code></h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3><code>-exec ... +</code> beats <code>-exec ... \;</code></h3>
   <p>The semicolon form runs the command once per file, which on a large tree means thousands of process spawns. The <code>+</code> form batches as many paths as fit onto one command line, exactly as <code>xargs</code> would, and is usually an order of magnitude faster. Use <code>\;</code> only when the command genuinely takes one argument at a time.</p>
 
   <h3>Unquoted patterns are expanded by the shell</h3>
@@ -319,6 +324,8 @@
 
   <h3>GNU and BSD find differ</h3>
   <p>macOS ships BSD find, which wants <code>-type f</code> before some options that GNU accepts anywhere, handles <code>-regex</code> differently, and lacks a few GNU extensions. A script written on Linux is worth testing on macOS before you rely on it in a shared repository.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="sedbuilder.html">sed Command Builder</a></li><li><a href="chmod.html">chmod Calculator</a></li></ul></div></section>
 

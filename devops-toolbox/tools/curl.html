@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -184,8 +184,10 @@
         <pre id="curl-result" class="result-box result-idle tf-output">Paste a curl command and click "Convert".</pre>
       </div>
     </div>
-  <h2>The flags you actually use</h2>
-  <ul>
+  <details class="ref-block">
+    <summary>The flags you actually use</summary>
+    <div class="ref-body">
+      <ul>
     <li><code>-X POST</code> — set the HTTP method.</li>
     <li><code>-H 'Header: value'</code> — add a request header; repeatable.</li>
     <li><code>-d '{"k":"v"}'</code> — send a request body. Implies POST.</li>
@@ -196,10 +198,13 @@
     <li><code>-s</code> — silent, suppressing the progress meter; usually paired as <code>-sS</code> so errors still show.</li>
     <li><code>-w '%{http_code}'</code> — print selected response metadata after the transfer.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3><code>-X POST</code> with <code>-d</code> is redundant, and sometimes harmful</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3><code>-X POST</code> with <code>-d</code> is redundant, and sometimes harmful</h3>
   <p><code>-d</code> already switches the method to POST. Forcing <code>-X</code> as well matters when a redirect is involved: curl normally changes the method to GET on a 301 or 302, but an explicit <code>-X</code> pins it, so the redirected request keeps POSTing to the new location. Omit <code>-X</code> unless you specifically need a method curl would not choose.</p>
 
   <h3><code>-d</code> sets the wrong Content-Type for JSON</h3>
@@ -216,6 +221,8 @@
 
   <h3>curl does not fail on HTTP errors by default</h3>
   <p>A 500 response is still a successful transfer as far as the exit code is concerned, so a script checking only <code>$?</code> will sail past server errors. <code>-f</code> makes curl return a non-zero exit code on HTTP failures, which is what you usually want in automation.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="regex.html">Regex Tester</a></li></ul></div></section>
 

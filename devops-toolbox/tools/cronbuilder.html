@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -227,18 +227,23 @@
         <div id="cronbuilder-result" class="result-box result-idle">Fill in the fields and click "Build".</div>
       </div>
     </div>
-  <h2>Choosing a schedule, not just writing one</h2>
-  <p>Getting the syntax right is the easy half. The decisions that cause trouble later are about <em>when</em> and <em>how often</em>, and they are worth making deliberately.</p>
+  <details class="ref-block">
+    <summary>Choosing a schedule, not just writing one</summary>
+    <div class="ref-body">
+      <p>Getting the syntax right is the easy half. The decisions that cause trouble later are about <em>when</em> and <em>how often</em>, and they are worth making deliberately.</p>
   <ul>
     <li>How long does the job take, and what happens if it is still running when the next one starts?</li>
     <li>Does it need to run at a specific local time, or just regularly?</li>
     <li>What happens if a run is missed entirely — does the next one catch up, or is that data gone?</li>
     <li>Is anything else scheduled at the same minute?</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Avoid the top of the hour</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Avoid the top of the hour</h3>
   <p>Almost every schedule anyone writes lands on <code>0</code> minutes, so midnight and the hour boundary are when backups, report generation, cache warming and every third-party API's rate limit all collide. Picking an off-minute such as <code>7</code> or <code>23</code> costs nothing and sidesteps a surprising amount of contention. At larger scale, deliberate jitter across hosts matters even more.</p>
 
   <h3>Cron does not prevent overlapping runs</h3>
@@ -255,6 +260,8 @@
 
   <h3>Make failure visible</h3>
   <p>By default cron emails output to the local user, which on a server means it goes nowhere anyone reads. A job that has been failing silently for months is the normal outcome, not an unusual one. Send the exit status somewhere monitored, or use a dead-man's-switch that alerts when the expected check-in does not arrive — that catches the job never running at all, which output-based alerting cannot.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="cron.html">Cron Explainer</a></li><li><a href="timestamp.html">Unix Timestamp</a></li><li><a href="timezone.html">Timezone Converter</a></li><li><a href="cronnext.html">Cron Next Run Calculator</a></li></ul></div></section>
 

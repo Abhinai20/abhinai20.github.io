@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -235,13 +235,18 @@
         <pre id="restmock-result" class="result-box result-idle tf-output">Fill in the fields and click "Generate".</pre>
       </div>
     </div>
-  <h2>What a mock endpoint is for</h2>
-  <p>A mock returns a canned response so you can build and test against an API that is unfinished, rate limited, expensive to call, or simply someone else's. It decouples your progress from theirs, and makes tests fast and deterministic.</p>
+  <details class="ref-block">
+    <summary>What a mock endpoint is for</summary>
+    <div class="ref-body">
+      <p>A mock returns a canned response so you can build and test against an API that is unfinished, rate limited, expensive to call, or simply someone else's. It decouples your progress from theirs, and makes tests fast and deterministic.</p>
   <p>The useful mock is not just a happy-path body. It covers the error cases you will actually have to handle: a 401, a 429 with a <code>Retry-After</code>, a 500, a timeout, and a malformed response.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Mocks drift from the real API</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Mocks drift from the real API</h3>
   <p>This is the central risk. A mock written from documentation six months ago keeps passing while the real endpoint has added a required field, changed a type, or started returning errors differently. The test suite stays green and the integration is broken. Mocks need to be regenerated from the real response, or validated against a shared schema, or the confidence they give is false.</p>
 
   <h3>A green test against a mock proves very little</h3>
@@ -258,6 +263,8 @@
 
   <h3>Mock servers leak into production configuration</h3>
   <p>A base URL pointing at a mock, left in a config file or a default value, is a genuinely common incident. Keep the mock endpoint out of any shared default, and make the absence of a real URL a hard failure rather than something that quietly falls back.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="regex.html">Regex Tester</a></li><li><a href="curl.html">cURL → Code</a></li></ul></div></section>
 

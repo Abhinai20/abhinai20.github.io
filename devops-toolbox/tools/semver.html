@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -192,8 +192,10 @@
         <div id="semver-result" class="result-box result-idle">Enter a constraint and click "Check".</div>
       </div>
     </div>
-  <h2>How semantic versioning works</h2>
-  <p>A semver version is <code>MAJOR.MINOR.PATCH</code>, and each part has a defined meaning: increment MAJOR for a breaking change, MINOR for backwards-compatible features, PATCH for backwards-compatible fixes. The value of the scheme is entirely in that promise — it lets a dependency manager decide what is safe to upgrade automatically.</p>
+  <details class="ref-block">
+    <summary>How semantic versioning works</summary>
+    <div class="ref-body">
+      <p>A semver version is <code>MAJOR.MINOR.PATCH</code>, and each part has a defined meaning: increment MAJOR for a breaking change, MINOR for backwards-compatible features, PATCH for backwards-compatible fixes. The value of the scheme is entirely in that promise — it lets a dependency manager decide what is safe to upgrade automatically.</p>
 
   <h3>Constraint operators</h3>
   <ul>
@@ -203,10 +205,13 @@
     <li><code>&gt;=1.2.3 &lt;2.0.0</code> — the explicit form of a caret range.</li>
     <li><code>*</code> or <code>latest</code> — anything, which is rarely what you want in a lockfile-less project.</li>
   </ul>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Caret behaves differently below 1.0.0</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Caret behaves differently below 1.0.0</h3>
   <p>This surprises nearly everyone. For <code>^1.2.3</code> the caret allows minor upgrades, but for <code>^0.2.3</code> it allows only patch upgrades — up to but excluding 0.3.0. The reasoning is that pre-1.0 projects signal breaking changes with the minor number, and the rule bakes that convention in. So the same operator is permissive on a stable package and strict on an unstable one.</p>
 
   <h3>Pre-release versions sort below the release</h3>
@@ -223,6 +228,8 @@
 
   <h3>Leading <code>v</code> is not part of the version</h3>
   <p><code>v1.2.3</code> is a common tag style, but the version itself is <code>1.2.3</code>. Some parsers strip it and some reject it, so comparing a git tag against a manifest version without normalising first is a reliable source of off-by-one-character bugs.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="tf.html">TF Plan Formatter</a></li><li><a href="iampolicy.html">IAM Policy Analyzer</a></li><li><a href="k8squantity.html">K8s Quantity Converter</a></li></ul></div></section>
 

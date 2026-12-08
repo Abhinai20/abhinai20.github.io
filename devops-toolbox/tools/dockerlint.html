@@ -36,7 +36,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=27">
+<link rel="stylesheet" href="../assets/style.css?v=28">
 </head>
 <body>
 
@@ -172,8 +172,10 @@ CMD [&quot;node&quot;, &quot;index.js&quot;]"></textarea>
         <div id="docker-result" class="result-box result-idle">Paste a Dockerfile and click "Check".</div>
       </div>
     </div>
-  <h2>What makes a Dockerfile good</h2>
-  <p>Most Dockerfile problems come down to three things: how big the image ends up, how often the cache is invalidated, and what the container runs as. The rest is detail.</p>
+  <details class="ref-block">
+    <summary>What makes a Dockerfile good</summary>
+    <div class="ref-body">
+      <p>Most Dockerfile problems come down to three things: how big the image ends up, how often the cache is invalidated, and what the container runs as. The rest is detail.</p>
 
   <h3>Order instructions by how often they change</h3>
   <p>Each instruction produces a layer, and changing one invalidates every layer after it. Copying your whole source tree before installing dependencies means every code edit reinstalls everything. Copy the manifest first, install, then copy the source:</p>
@@ -182,10 +184,13 @@ CMD [&quot;node&quot;, &quot;index.js&quot;]"></textarea>
 
   <h3>Use multi-stage builds</h3>
   <p>Compilers, headers and build tools do not belong in a runtime image. Build in one stage, copy only the resulting artefact into a slim final stage, and the image shrinks by hundreds of megabytes while losing a large amount of attack surface with it.</p>
+    </div>
+  </details>
 
-  <h2>Gotchas worth knowing</h2>
-
-  <h3>Cleaning up in a later layer saves nothing</h3>
+  <details class="ref-block">
+    <summary>Gotchas worth knowing</summary>
+    <div class="ref-body">
+      <h3>Cleaning up in a later layer saves nothing</h3>
   <p>Deleting a file in a subsequent <code>RUN</code> does not reclaim the space — the earlier layer still contains it, and the image carries both. The cleanup has to happen in the <em>same</em> instruction that created the files: <code>RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends foo &amp;&amp; rm -rf /var/lib/apt/lists/*</code>. The same applies to secrets: a credential added in one layer and deleted in the next is still in the image for anyone who pulls it.</p>
 
   <h3><code>:latest</code> is not a version</h3>
@@ -202,6 +207,8 @@ CMD [&quot;node&quot;, &quot;index.js&quot;]"></textarea>
 
   <h3><code>ENTRYPOINT</code> and <code>CMD</code> in shell form break signals</h3>
   <p>Written as a bare string, the command runs under <code>/bin/sh -c</code>, which does not forward <code>SIGTERM</code> to your process — so the container ignores a graceful stop and gets killed after the timeout. Use the exec form, <code>CMD ["node", "server.js"]</code>, so your process is PID 1 and receives signals directly.</p>
+    </div>
+  </details>
 
   <div class="related-tools"><h2>Related tools</h2><ul><li><a href="k8slint.html">K8s Manifest Analyzer</a></li><li><a href="k8squantity.html">K8s Quantity Converter</a></li><li><a href="resourcequota.html">K8s Resource Quota Calculator</a></li></ul></div></section>
 
