@@ -18,7 +18,7 @@
  *
  * Bump CACHE whenever the ?v= busters move.
  */
-var CACHE = 'devops-toolbox-v34';
+var CACHE = 'devops-toolbox-v35';
 
 var TOOLS = [
   'chmod', 'cidr', 'cidroverlap', 'cron', 'cronbuilder', 'cronnext', 'curl',
@@ -33,8 +33,8 @@ var SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './assets/style.css?v=34',
-  './assets/app.js?v=34',
+  './assets/style.css?v=35',
+  './assets/app.js?v=35',
   './assets/vendor/js-yaml.min.js',
   './assets/vendor/marked.umd.min.js',
   './assets/vendor/html-docx.js'
