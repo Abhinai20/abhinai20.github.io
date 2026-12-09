@@ -18,7 +18,13 @@
  *
  * Bump CACHE whenever the ?v= busters move.
  */
-var CACHE = 'devops-toolbox-v35';
+// One version drives both the cache name and the ?v= busters in SHELL. They
+// used to be written out separately, which let them drift: bumping CACHE but
+// not SHELL precaches the *old* style.css, so the live page asks for the new
+// one, misses the cache, and offline falls all the way through to index.html —
+// the site renders unstyled with no app.js, i.e. no working tools.
+var V = '36';
+var CACHE = 'devops-toolbox-v' + V;
 
 var TOOLS = [
   'chmod', 'cidr', 'cidroverlap', 'cron', 'cronbuilder', 'cronnext', 'curl',
@@ -33,8 +39,8 @@ var SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './assets/style.css?v=35',
-  './assets/app.js?v=35',
+  './assets/style.css?v=' + V,
+  './assets/app.js?v=' + V,
   './assets/vendor/js-yaml.min.js',
   './assets/vendor/marked.umd.min.js',
   './assets/vendor/html-docx.js'
