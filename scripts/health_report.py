@@ -28,7 +28,7 @@ views and clones), and release download counts.
 
 Usage:
     python scripts/health_report.py              # write HEALTH.md
-    python scripts/health_report.py --no-commit  # print only
+    python scripts/health_report.py --no-write   # print only, leave the file alone
 """
 
 import datetime
@@ -366,9 +366,16 @@ def main():
     r = reach(token)
 
     report = render(live, local_links, reqs, sm_extra, sm_missing, outbound, r)
-    with open(REPORT, "w", encoding="utf-8") as f:
-        f.write(report)
+    # The report carries a generation timestamp, so writing it on every local
+    # run leaves the repo permanently dirty - which makes a "repos are clean"
+    # check fail forever and teaches everyone to ignore it. CI writes and
+    # commits it; local runs just print.
+    if "--no-write" not in sys.argv:
+        with open(REPORT, "w", encoding="utf-8") as f:
+            f.write(report)
     print("\n" + report)
+    if "--no-write" in sys.argv:
+        print("\n(--no-write: HEALTH.md left untouched)", file=sys.stderr)
 
     blockers = (
         len([x for x in live if x[1] != 200]) + len(local_links) + len(reqs) + len(sm_extra)
