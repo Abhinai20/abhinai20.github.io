@@ -1,21 +1,44 @@
 name: Resubmit Sitemap to Search Console
 
+# Submits the toolbox sitemap, then reads Google's verdict back.
+#
+# This workflow was green on every push for months while Search Console was
+# reporting "Sitemap could not be read" with 0 discovered pages. The old script
+# PUT the sitemap and exited 0 unconditionally - even its exception handler
+# exited 0 - so green never meant more than "the API call returned 2xx".
+#
+# The script now waits for GitHub Pages to actually serve the new sitemap
+# before submitting (the old one raced the deploy and could tell Google to
+# fetch content that was not live yet), validates it, and fails the job if
+# Google reports errors.
+
 on:
   push:
     branches: [main]
     paths:
       - "devops-toolbox/**"
+  schedule:
+    # Mondays 08:30 IST (03:00 UTC). A sitemap Google has marked unreadable
+    # gets deprioritised, so a push-only trigger can leave it unretried for
+    # weeks - which is exactly what happened between 2026-10-26 and 2026-12-10.
+    - cron: "0 3 * * 1"
   workflow_dispatch: {}
+
+concurrency:
+  group: resubmit-sitemap
+  cancel-in-progress: false
 
 jobs:
   resubmit:
     runs-on: ubuntu-latest
+    # The script waits up to 5 minutes for the deploy and 2 more for Google.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Resubmit sitemap
+      - name: Resubmit sitemap and verify Google accepted it
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
