@@ -23,7 +23,7 @@
 // not SHELL precaches the *old* style.css, so the live page asks for the new
 // one, misses the cache, and offline falls all the way through to index.html —
 // the site renders unstyled with no app.js, i.e. no working tools.
-var V = '36';
+var V = '37';
 var CACHE = 'devops-toolbox-v' + V;
 
 var TOOLS = [
