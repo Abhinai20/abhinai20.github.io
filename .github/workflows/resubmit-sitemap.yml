@@ -12,16 +12,23 @@ name: Resubmit Sitemap to Search Console
 # fetch content that was not live yet), validates it, and fails the job if
 # Google reports errors.
 
+# DISABLED 2026-12-10: this repo's GOOGLE_REFRESH_TOKEN returns HTTP 401 at the
+# token exchange - expired or revoked. Until it is renewed, resubmission is done
+# by `Resubmit Sitemaps` in Abhinai20/blogspot-automation, whose BLOGGER_* token
+# carries the same webmasters scope and is proven live weekly.
+#
+# Manual only, so a dead token does not put a red X on every push. The script
+# itself is correct and will work the moment the secret is renewed:
+#   python get_refresh_token.py  ->  update GOOGLE_REFRESH_TOKEN  ->  re-enable
+#   the push and schedule triggers below.
+#
+#  push:
+#    branches: [main]
+#    paths:
+#      - "devops-toolbox/**"
+#  schedule:
+#    - cron: "0 3 * * 1"
 on:
-  push:
-    branches: [main]
-    paths:
-      - "devops-toolbox/**"
-  schedule:
-    # Mondays 08:30 IST (03:00 UTC). A sitemap Google has marked unreadable
-    # gets deprioritised, so a push-only trigger can leave it unretried for
-    # weeks - which is exactly what happened between 2026-10-26 and 2026-12-10.
-    - cron: "0 3 * * 1"
   workflow_dispatch: {}
 
 concurrency:
