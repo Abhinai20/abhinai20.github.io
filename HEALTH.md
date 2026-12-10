@@ -27,8 +27,8 @@ So reach is only what can be measured without a script on the page.
 
 | Repo | Page views | Unique visitors | Clones | Unique cloners |
 |---|---:|---:|---:|---:|
-| `abhinai20.github.io` | 0 | 0 | 41 | 11 |
-| `devops-toolbox-vscode` | 0 | 0 | 69 | 37 |
+| `abhinai20.github.io` | ? | ? | ? | ? |
+| `devops-toolbox-vscode` | ? | ? | ? | ? |
 
 Clones without page views are almost always automated mirrors and scrapers,
 not people. Page views are the human number.
@@ -45,3 +45,10 @@ not people. Page views are the human number.
 Impressions, clicks, index coverage and sitemap fetch status live in
 `SEARCH_PERFORMANCE.md` in the `blogspot-automation` repo, which covers all
 three properties on one Search Console token and updates every Monday.
+
+### Collection errors
+
+- abhinai20.github.io views: HTTP Error 403: Forbidden
+- abhinai20.github.io clones: HTTP Error 403: Forbidden
+- devops-toolbox-vscode views: HTTP Error 403: Forbidden
+- devops-toolbox-vscode clones: HTTP Error 403: Forbidden
