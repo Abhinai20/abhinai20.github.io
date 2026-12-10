@@ -1,0 +1,73 @@
+name: Site Health Report
+
+# Answers two questions that were previously answered by guesswork: is anything
+# broken, and is anyone reaching any of it. Commits HEALTH.md so a regression
+# shows up as a diff rather than as a surprise months later.
+#
+# It deliberately collects NO visitor data. GitHub Pages exposes no access
+# logs, and per-visitor tracking on a static site means embedding a
+# third-party script - which is exactly what was removed on 2026-12-10 for
+# contradicting this site's "nothing you paste is uploaded" claim. Reach is
+# measured only from GitHub's own traffic API and release counts.
+#
+# Fails the job on real breakage (a 404, a dead relative link, a page missing
+# its canonical) so it is visible. Never fails on low reach - that is a
+# finding, not a fault.
+
+on:
+  schedule:
+    # Mondays 08:00 IST (02:30 UTC), after the Search Console report so the two
+    # weekly pictures land together.
+    - cron: "30 2 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "devops-toolbox/**"
+      - "scripts/health_report.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Check health and collect reach
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Do not fail here: the report must still be committed when problems
+        # are found, otherwise the one run that matters leaves no record.
+        run: python scripts/health_report.py --no-fail
+
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- HEALTH.md; then
+            echo "No change to HEALTH.md."
+            exit 0
+          fi
+          git add HEALTH.md
+          git commit -m "Site health report"
+          git push
+
+      - name: Fail if problems were found
+        run: |
+          if grep -q "problem(s) needing a fix" HEALTH.md; then
+            echo "::error::$(grep -o '[0-9]* problem(s) needing a fix' HEALTH.md | head -1) - see HEALTH.md"
+            exit 1
+          fi
+          echo "No problems."
