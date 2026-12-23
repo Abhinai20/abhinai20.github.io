@@ -1,6 +1,6 @@
 # Site health and reach
 
-Generated 2026-12-21 14:58 IST by `scripts/health_report.py`.
+Generated 2026-12-23 10:44 IST by `scripts/health_report.py`.
 
 **No problems found.**
 
@@ -11,7 +11,9 @@ every page carries a title, canonical and description, and the sitemaps match di
 
 ## Outbound links
 
-All 9 outbound links resolve.
+| Link | Status |
+|---|---:|
+| https://abhinaibondada.blogspot.com/ | 429 |
 
 ## Reach
 
