@@ -23,7 +23,7 @@
 // not SHELL precaches the *old* style.css, so the live page asks for the new
 // one, misses the cache, and offline falls all the way through to index.html —
 // the site renders unstyled with no app.js, i.e. no working tools.
-var V = '37';
+var V = '38';
 var CACHE = 'devops-toolbox-v' + V;
 
 var TOOLS = [
@@ -40,6 +40,14 @@ var SHELL = [
   './index.html',
   './manifest.webmanifest',
   './assets/style.css?v=' + V,
+  './assets/fonts.css?v=' + V,
+  // The two families are variable fonts, so one file per subset covers every
+  // weight. Precached because a missing font offline falls back to a system
+  // face and reflows the whole page.
+  './assets/fonts/Inter-latin.woff2',
+  './assets/fonts/Inter-latin-ext.woff2',
+  './assets/fonts/JetBrainsMono-latin.woff2',
+  './assets/fonts/JetBrainsMono-latin-ext.woff2',
   './assets/app.js?v=' + V,
   './assets/vendor/js-yaml.min.js',
   './assets/vendor/marked.umd.min.js',

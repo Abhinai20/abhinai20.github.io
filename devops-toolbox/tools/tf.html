@@ -2,31 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terraform Plan Formatter — Free Online Tool | DevOps Toolbox</title>
-<meta name="description" content="Paste raw terraform plan output (color codes lost from a copy-paste) and get it re-highlighted — creates in green, destroys in red, updates in yellow —...">
+<meta name="description" content="Paste raw terraform plan output that lost its colours in a copy-paste and get it re-highlighted: creates in green, destroys in red, updates in yellow.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%237C3AED'/><text y='.9em' x='50%25' text-anchor='middle' font-size='68' font-family='monospace' fill='%23FFFFFF'>&gt;_</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts.css?v=38">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#7C3AED">
 <link rel="canonical" href="https://abhinai20.github.io/devops-toolbox/tools/tf.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Terraform Plan Formatter — Free Online Tool | DevOps Toolbox">
-<meta property="og:description" content="Paste raw terraform plan output (color codes lost from a copy-paste) and get it re-highlighted — creates in green, destroys in red, updates in yellow —...">
+<meta property="og:description" content="Paste raw terraform plan output that lost its colours in a copy-paste and get it re-highlighted: creates in green, destroys in red, updates in yellow.">
 <meta property="og:url" content="https://abhinai20.github.io/devops-toolbox/tools/tf.html">
 <meta property="og:site_name" content="DevOps Toolbox">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Terraform Plan Formatter — Free Online Tool | DevOps Toolbox">
-<meta name="twitter:description" content="Paste raw terraform plan output (color codes lost from a copy-paste) and get it re-highlighted — creates in green, destroys in red, updates in yellow —...">
+<meta name="twitter:description" content="Paste raw terraform plan output that lost its colours in a copy-paste and get it re-highlighted: creates in green, destroys in red, updates in yellow.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Terraform Plan Formatter",
   "url": "https://abhinai20.github.io/devops-toolbox/tools/tf.html",
-  "description": "Paste raw terraform plan output (color codes lost from a copy-paste) and get it re-highlighted \u2014 creates in green, destroys in red, updates in yellow \u2014...",
+  "description": "Paste raw terraform plan output that lost its colours in a copy-paste and get it re-highlighted: creates in green, destroys in red, updates in yellow.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -36,7 +35,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=37">
+<link rel="stylesheet" href="../assets/style.css?v=38">
 </head>
 <body>
 
@@ -44,7 +43,7 @@
 <nav class="tool-nav" id="tool-nav">
   <div class="nav-brand">
     <a href="../index.html" class="logo">DevOps<span>Toolbox</span></a>
-    <p class="tagline">Free tools that run entirely in your browser — nothing you paste is ever sent anywhere.</p>
+    <p class="tagline">Free tools that run in your browser. 35 of the 36 send nothing anywhere; the AI Rephraser is the one exception, and says so on its own page.</p>
     <span class="nav-badge"><span class="dot"></span><b>36</b>&nbsp;tools</span>
     <div class="nav-tools-row">
       <input type="search" id="nav-filter" class="nav-filter" placeholder="Filter tools…" aria-label="Filter tools" autocomplete="off">
@@ -157,7 +156,7 @@
       </div>
       <div class="io-col">
         <label>Formatted output</label>
-        <pre id="tf-result" class="result-box result-idle tf-output">Paste a plan and click "Format Plan" to see it highlighted here.</pre>
+        <pre id="tf-result" class="result-box result-idle tf-output" role="status" aria-live="polite">Paste a plan and click "Format Plan" to see it highlighted here.</pre>
       </div>
     </div>
     <div class="legend">
@@ -235,7 +234,7 @@
 </div>
 
 <footer class="site-footer">
-  <p>36 tools, all running in your browser. Nothing you paste is uploaded.</p>
+  <p>36 tools. 35 run entirely in your browser and upload nothing. The AI Rephraser sends your text to a proxy and on to Google’s Gemini API — it is the only one that does.</p>
   <p class="footer-links">
     <a href="https://github.com/Abhinai20/devops-toolbox-vscode">Source on GitHub</a> &middot;
     <a href="https://github.com/Abhinai20/devops-toolbox-vscode/releases/latest">Get it for VS Code, Cursor &amp; Antigravity</a> &middot;
@@ -244,6 +243,6 @@
 </footer>
 
 <script src="../assets/vendor/js-yaml.min.js"></script>
-<script src="../assets/app.js?v=37"></script>
+<script src="../assets/app.js?v=38"></script>
 </body>
 </html>

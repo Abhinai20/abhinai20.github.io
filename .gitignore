@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 credentials/
 logs/
+
+# Generated reading copies of the .md docs (md2docx.py). The .md is the
+# source; the .docx is regenerated locally and never reviewed as a diff.
+*.docx
